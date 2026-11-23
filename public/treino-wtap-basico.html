@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PvP Tracker | Treino de W-tap (básico)</title>
+
+    <link rel="stylesheet" href="./css/pvp.css">
+    <link rel="icon" href="./assets/skin/cabeca.png" type="image/png">
+</head>
+
+<body>
+    <header class="header">
+        <div class="container">
+            <a class="logo" href="index.html">PvP Tracker</a>
+            <ul class="navbar">
+                <li class="nav-principal"><a class="ativo" href="treino-wtap-basico.html">Treino</a></li>
+                <li><a href="index.html#sobre">Sobre</a></li>
+                <li><a href="login.html">Entrar</a></li>
+                <li><a class="btn btn-primary sem-seta" href="cadastro.html">Criar conta</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main>
+        <section class="secao secao-preta">
+            <div class="container">
+                <h1 class="secao-titulo">Treino de W-tap (básico)</h1>
+                <p class="secao-sub">Siga a sequência: a cada passo, aperte o botão que corresponde à ação mostrada.</p>
+
+                <div class="treino">
+                    <div class="placar">
+                        <div><span>Pontos</span><b id="placar_pontos">0</b></div>
+                        <div><span>Sequência</span><b id="placar_sequencia">0</b></div>
+                        <div><span>Precisão</span><b id="placar_precisao">—</b></div>
+                        <div><span>Melhor</span><b id="placar_melhor">0</b></div>
+                    </div>
+
+                    <p class="secao-sub">Ação atual: <b id="acao_atual"></b></p>
+                    <p class="secao-sub">Passos: <span id="lista_passos"></span></p>
+
+                    <div class="treino-controles">
+                        <button class="btn btn-primary" onclick="apertarClique()">Botão direito</button>
+                        <button class="btn btn-primary" onclick="apertarW()">Tecla W</button>
+                        <button class="btn" onclick="reiniciar()">Recomeçar</button>
+                    </div>
+
+                    <p class="treino-feedback" id="feedback"></p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <a class="logo" href="index.html">PvP Tracker</a>
+        </div>
+    </footer>
+
+    <script>
+
+        // Sequência fixa de ações ("clique" = botão direito, "w" = tecla W)
+        let sequencia = ["clique", "w", "clique", "clique", "w", "clique", "w", "clique", "w"];
+
+        let posicao = 0;
+        let pontos = 0;
+        let acertos = 0;
+        let sequenciaAtual = 0;
+        let melhorSequencia = 0;
+
+        // Lista todos os passos usando while
+        function montarLista() {
+            let texto = "";
+            let i = 0;
+
+            while (i < sequencia.length) {
+                texto = texto + sequencia[i] + " ";
+                i = i + 1;
+            }
+
+            lista_passos.innerHTML = texto;
+        }
+
+        // Atualiza a ação atual e o placar
+        function atualizarPlacar() {
+            if (posicao < sequencia.length) {
+                acao_atual.innerHTML = sequencia[posicao];
+            } else {
+                acao_atual.innerHTML = "fim!";
+            }
+
+            placar_pontos.innerHTML = pontos;
+            placar_sequencia.innerHTML = sequenciaAtual;
+            placar_melhor.innerHTML = melhorSequencia;
+
+            if (posicao == 0) {
+                placar_precisao.innerHTML = "—";
+            } else {
+                placar_precisao.innerHTML = (acertos * 100 / posicao).toFixed(0) + "%";
+            }
+        }
+
+        // Confere a ação escolhida com a esperada
+        function jogar(escolhida) {
+            if (posicao >= sequencia.length) {
+                feedback.innerHTML = "Treino encerrado. Clique em Recomeçar.";
+            } else if (escolhida == sequencia[posicao]) {
+                pontos = pontos + 1;
+                acertos = acertos + 1;
+                sequenciaAtual = sequenciaAtual + 1;
+
+                if (sequenciaAtual > melhorSequencia) {
+                    melhorSequencia = sequenciaAtual;
+                }
+
+                feedback.innerHTML = "Acertou!";
+                posicao = posicao + 1;
+            } else {
+                sequenciaAtual = 0;
+                feedback.innerHTML = "Errou. Era: " + sequencia[posicao];
+                posicao = posicao + 1;
+            }
+
+            if (posicao == sequencia.length) {
+                feedback.innerHTML = `Treino encerrado: ${pontos} pontos de ${sequencia.length}, melhor sequência ${melhorSequencia}.`;
+            }
+
+            atualizarPlacar();
+        }
+
+        // Um botão para cada ação (o onclick não recebe argumentos)
+        function apertarClique() {
+            jogar("clique");
+        }
+
+        // Botão Tecla W: chama jogar com a ação 'w'.
+        function apertarW() {
+            jogar("w");
+        }
+
+        // Zera o treino (pontos, sequência e passo atual).
+        function reiniciar() {
+            posicao = 0;
+            pontos = 0;
+            acertos = 0;
+            sequenciaAtual = 0;
+            feedback.innerHTML = "";
+            atualizarPlacar();
+        }
+
+        montarLista();
+        atualizarPlacar();
+
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,22 @@
+# A linha abaixo determina que o diretório node_modules não será enviado ao repositório remoto
+node_modules
+package-lock.json
+
+.github
+
+# Ferramentas do Claude Code e skills (não fazem parte do site)
+.claude/
+.agents/
+.impeccable/
+skills-lock.json
+DESIGN.md
+PRODUCT.md
+
+# Materiais de apoio e prints (não são usados pelo site)
+referencias/
+prints-antes-depois/
+prints-pagina-inicial/
+
+# Cópias de segurança criadas durante o desenvolvimento
+public/backup-tema-original/
+public/dashboard/dashboard-antigo.html

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PvP Tracker | Login</title>
+
+    <script src="./js/sessao.js"></script>
+
+    <link rel="stylesheet" href="./css/pvp.css">
+    <link rel="icon" href="./assets/skin/cabeca.png" type="image/png">
+</head>
+
+<body>
+
+    <!--Header-->
+    <header class="header">
+        <div class="container">
+            <a class="logo" href="index.html">PvP Tracker</a>
+            <ul class="navbar">
+                <li><a href="index.html">Início</a></li>
+                <li><a class="ativo" href="#">Entrar</a></li>
+                <li><a class="btn btn-primary" href="cadastro.html">Criar conta</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <div class="borda-grama" aria-hidden="true"></div>
+
+
+    <main class="pagina-form">
+        <div class="alerta_erro">
+            <div class="card_erro" id="cardErro">
+                <span id="mensagem_erro"></span>
+            </div>
+        </div>
+
+        <div class="card card-form">
+            <h2 class="form-title">Olá de volta!</h2>
+            <p class="form-sub">Entre para ver seu nível e suas partidas.</p>
+            <div class="formulario">
+                <div class="campo">
+                    <label for="email_input">E-mail:</label>
+                    <input id="email_input" type="email" placeholder="meuemail@provedor.com">
+                </div>
+                <div class="campo">
+                    <label for="senha_input">Senha:</label>
+                    <input id="senha_input" type="password" placeholder="******">
+                </div>
+                <button class="btn btn-primary btn-block" onclick="entrar()">Entrar</button>
+            </div>
+
+            <div id="div_aguardar" class="loading-div">
+                <img src="./assets/circle-loading.gif" id="loading-gif" alt="Carregando">
+            </div>
+
+            <div id="div_erros_login"></div>
+
+            <p class="form-rodape">Ainda não tem conta? <a href="cadastro.html">Criar conta</a></p>
+        </div>
+    </main>
+
+    <!--footer inicio-->
+    <footer class="footer">
+        <div class="container">
+      <a class="logo" href="index.html">PvP Tracker</a>
+    </div>
+    </footer>
+    <!--footer fim-->
+
+</body>
+
+</html>
+
+<script>
+
+
+    // Lê e-mail e senha, envia para /usuarios/autenticar e, se der certo, guarda id, nome e e-mail na sessão e vai para a dashboard.
+    function entrar() {
+        aguardar();
+
+        var emailVar = email_input.value;
+        var senhaVar = senha_input.value;
+
+        // 1) Campos vazios: um campo só com espaços conta como vazio.
+        //    Marca em vermelho cada campo vazio e mostra a mensagem do primeiro.
+        var emailVazio = emailVar.replaceAll(" ", "") == "";
+        var senhaVazia = senhaVar.replaceAll(" ", "") == "";
+        email_input.parentElement.classList.toggle("invalido", emailVazio);
+        senha_input.parentElement.classList.toggle("invalido", senhaVazia);
+
+        if (emailVazio || senhaVazia) {
+            var campoVazio = emailVazio ? "E-mail" : "Senha";
+            cardErro.style.display = "block";
+            mensagem_erro.innerHTML = "O campo " + campoVazio + " é obrigatório.";
+            setTimeout(sumirMensagem, 5000);
+            finalizarAguardar();
+            return false;
+        }
+
+        // 2) Formato do e-mail (estrutura básica): precisa de @, texto antes do @,
+        //    e um ponto depois do @ com texto de domínio depois do ponto.
+        //    A senha não é checada aqui, para não bloquear contas antigas.
+        var posArroba = emailVar.indexOf("@");
+        var posPonto = emailVar.lastIndexOf(".");
+        var formatoEmailOk = posArroba > 0 && posPonto > posArroba + 1 && posPonto < emailVar.length - 1;
+
+        if (!formatoEmailOk) {
+            email_input.parentElement.classList.add("invalido");
+            cardErro.style.display = "block";
+            mensagem_erro.innerHTML = "E-mail inválido. Use o formato nome@dominio.com";
+            setTimeout(sumirMensagem, 5000);
+            finalizarAguardar();
+            return false;
+        }
+
+        // Tudo certo: tira o destaque dos campos e segue para o servidor
+        email_input.parentElement.classList.remove("invalido");
+        senha_input.parentElement.classList.remove("invalido");
+        setTimeout(sumirMensagem, 5000);
+
+        console.log("FORM LOGIN: ", emailVar);
+        console.log("FORM SENHA: ", senhaVar);
+
+        fetch("/usuarios/autenticar", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                emailServer: emailVar,
+                senhaServer: senhaVar
+            })
+        }).then(function (resposta) {
+            console.log("ESTOU NO THEN DO entrar()!")
+
+            if (resposta.ok) {
+                console.log(resposta);
+
+                resposta.json().then(json => {
+                    console.log(json);
+                    console.log(JSON.stringify(json));
+                    sessionStorage.EMAIL_USUARIO = json.email;
+                    sessionStorage.NOME_USUARIO = json.nome;
+                    sessionStorage.ID_USUARIO = json.id;
+
+                    setTimeout(function () {
+                        window.location = "./dashboard/dashboard.html";
+                    }, 1000); // apenas para exibir o loading
+
+                });
+
+            } else {
+
+                console.log("Houve um erro ao tentar realizar o login!");
+
+                resposta.text().then(texto => {
+                    console.error(texto);
+                    finalizarAguardar(texto);
+                });
+            }
+
+        }).catch(function (erro) {
+            console.log(erro);
+        })
+
+        return false;
+    }
+
+    // Esconde a mensagem de erro do login.
+    function sumirMensagem() {
+        cardErro.style.display = "none"
+    }
+
+</script>

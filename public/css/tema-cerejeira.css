@@ -1,0 +1,227 @@
+/* =====================================================================
+   TEMA CEREJEIRA (teste) - só para a página inicial
+   Ativo somente quando o <body> tem a classe "tema-cerejeira".
+   Para voltar ao tema original: remova a classe do <body> e o <link>
+   deste arquivo em index.html (ou restaure public/backup-tema-original/index.html).
+   ===================================================================== */
+
+body.tema-cerejeira {
+  /* tokens: as regras de pvp.css usam estas variáveis, então trocar aqui troca o tema da página */
+  --fundo: #fff5f8;
+  --preto: #ffe6f0;
+  --painel: #ffffff;
+  --linha: #ffc2d9;
+  --tinta: #4a152c;
+  --tinta-suave: #5c3a49;
+  --tinta-fraca: #8f6a7c;
+  --verde: #ff5c93;          /* "verde" do tema agora é rosa morango */
+  --verde-claro: #ff9ebf;
+  --verde-escuro: #c92a63;
+  --verde-link: #d6336c;
+  --amarelo: #ffc2d9;
+  --amarelo-escuro: #ff85b3;
+  --ciano: #ff85b3;          /* moldura da seção Sobre */
+  --vitoria: #d6336c;
+  --derrota: #7a1f3d;
+
+  background-color: #fff5f8;
+  color: #4a152c;
+}
+
+/* ---------- Seções: alternam branco, algodão-doce e rosa pastel ---------- */
+body.tema-cerejeira .secao { background-color: #fff5f8; }
+body.tema-cerejeira .secao-preta { background-color: #ffffff; }
+body.tema-cerejeira .destaque { background-color: #ffe6f0; }
+body.tema-cerejeira .secao-niveis { background-color: #fff5f8; }
+body.tema-cerejeira .secao-noite {
+  background: #ffe6f0;           /* tira o céu noturno do CTA final */
+}
+body.tema-cerejeira .footer {
+  background-color: #ffe6f0;
+  border-top: 2px solid #ffc2d9;
+  color: #5c3a49;
+}
+
+/* ---------- Navbar e faixa de aviso ---------- */
+body.tema-cerejeira .header {
+  background-color: #ffffff;
+  border-bottom: 2px solid #ffc2d9;
+}
+body.tema-cerejeira .logo { color: #4a152c; }
+body.tema-cerejeira .navbar a:not(.btn) { color: #591c38; }
+body.tema-cerejeira .navbar a:not(.btn):hover { color: #d6336c; }
+body.tema-cerejeira .faixa-aviso {
+  background-color: #ffd6e7;
+  color: #591c38;
+  border-bottom: 2px solid #ffc2d9;
+}
+body.tema-cerejeira .faixa-aviso b,
+body.tema-cerejeira .faixa-aviso strong,
+body.tema-cerejeira .faixa-aviso span {
+  color: #d6336c;
+}
+
+/* ---------- Títulos: vinho com sombra deslocada rosa pastel ---------- */
+body.tema-cerejeira h1,
+body.tema-cerejeira h2,
+body.tema-cerejeira h3 {
+  color: #4a152c;
+  text-shadow: 3px 3px 0 #ffc2d9;
+}
+/* toques kawaii nos títulos de seção (sem poluir) */
+body.tema-cerejeira .secao-titulo::before {
+  content: "✦";
+  color: #ff85b3;
+  margin-right: 0.4em;
+  text-shadow: none;
+}
+body.tema-cerejeira .secao-titulo::after {
+  content: "♥";
+  color: #ff5c93;
+  margin-left: 0.4em;
+  text-shadow: none;
+}
+
+/* parágrafos: ameixa acinzentado, leitura suave */
+body.tema-cerejeira p,
+body.tema-cerejeira .secao-sub,
+body.tema-cerejeira .hero-texto {
+  color: #5c3a49;
+}
+
+/* ---------- Hero: texto branco com contorno/sombra vinho sobre o GIF ---------- */
+body.tema-cerejeira .hero h1 {
+  color: #ffffff;
+  text-shadow: 3px 3px 0 #4a152c, -1px -1px 0 #4a152c;
+}
+body.tema-cerejeira .hero-texto {
+  color: #ffffff;
+  text-shadow: 2px 2px 0 #4a152c;
+}
+body.tema-cerejeira .hero .btn-contorno {
+  color: #ffffff;
+  border-color: #ffffff;
+}
+
+/* ---------- Botões: rosa morango com chanfro 3D ---------- */
+body.tema-cerejeira .btn {
+  color: #ffffff;
+  border-color: #4a152c;
+  text-shadow: 2px 2px 0 #4a152c;
+}
+body.tema-cerejeira .btn-primary {
+  background-color: #ff5c93;
+  box-shadow: inset 0 3px 0 #ff9ebf, inset 0 -5px 0 #c92a63, 0 4px 0 #4a152c;
+}
+body.tema-cerejeira .btn-primary:hover {
+  filter: brightness(1.06);
+}
+body.tema-cerejeira .btn-destaque {
+  color: #4a152c;
+  background-color: #ffc2d9;
+  box-shadow: inset 0 3px 0 #ffe0ec, inset 0 -5px 0 #ff85b3, 0 4px 0 #4a152c;
+  text-shadow: none;
+}
+body.tema-cerejeira .btn-contorno {
+  color: #4a152c;
+  border-color: #4a152c;
+  text-shadow: none;
+}
+
+/* ---------- Cards dos modos: branco, borda rosa, sobe no hover ---------- */
+body.tema-cerejeira .card-modo {
+  background-color: #ffffff;
+  border: 2px solid #ffb3d1;
+  box-shadow: 4px 4px 0 #ffc2d9;
+  transition: transform 0.25s ease-out, border-color 0.25s;
+}
+body.tema-cerejeira .card-modo:hover {
+  transform: translateY(-4px);
+  border-bottom: 4px solid #ff5c93;
+}
+
+/* ---------- Placeholders de mídia (Sobre e Clipes) ---------- */
+body.tema-cerejeira .midia-vazia {
+  background-color: #fff0f6;
+  background-image: repeating-linear-gradient(45deg, #ffe0ec 0 10px, #fff0f6 10px 20px);
+  border: 2px dashed #ff85b3;
+  color: #5c3a49;
+}
+body.tema-cerejeira .midia-moldura {
+  background-color: #ff85b3;
+}
+
+/* ---------- Galeria e nível: cartões brancos com sombra rosa ---------- */
+body.tema-cerejeira .card-midia {
+  background-color: #ffffff;
+  border-bottom: 4px solid #ffc2d9;
+  color: #4a152c;
+}
+body.tema-cerejeira .etiqueta {
+  background-color: #ff5c93;
+  color: #ffffff;
+}
+
+/* ---------- Ajustes de contraste (WCAG AA) ---------- */
+/* botões: rosa um tom mais fundo para o texto branco ter 4.5:1 */
+body.tema-cerejeira .btn-primary {
+  background-color: #d6336c;
+  box-shadow: inset 0 3px 0 #ff85b3, inset 0 -5px 0 #a61e4d, 0 4px 0 #4a152c;
+}
+/* textos em rosa sobre fundo claro: tom mais fundo */
+body.tema-cerejeira .faixa-aviso b,
+body.tema-cerejeira .faixa-aviso strong,
+body.tema-cerejeira .faixa-aviso span,
+body.tema-cerejeira .midia-vazia code,
+body.tema-cerejeira code {
+  color: #a61e4d;
+}
+/* etiquetas: fundo mais fundo para o texto branco */
+body.tema-cerejeira .etiqueta {
+  background-color: #d6336c;
+}
+/* cartões de nível: eram escuros, agora claros para o texto vinho ler bem */
+body.tema-cerejeira .nivel-card {
+  background-color: #ffffff;
+  border-color: #ffc2d9;
+}
+/* cartão de nível: o fundo escuro vinha de um bloco interno (#403e3c) */
+body.tema-cerejeira .nivel-card > div,
+body.tema-cerejeira .nivel-card .nivel-bloco,
+body.tema-cerejeira .nivel-card .nivel-corpo {
+  background-color: transparent;
+}
+body.tema-cerejeira .nivel-card h3,
+body.tema-cerejeira .nivel-card span,
+body.tema-cerejeira .nivel-card b {
+  color: #4a152c;
+  text-shadow: none;
+}
+body.tema-cerejeira .nivel-card b.nivel-num,
+body.tema-cerejeira .nivel-card .nivel-num {
+  color: #a61e4d;
+}
+/* links e rodapé: tom mais fundo sobre fundo rosa claro */
+body.tema-cerejeira .navbar a:not(.btn) { color: #4a152c; }
+body.tema-cerejeira .navbar a:not(.btn):hover { color: #a61e4d; }
+body.tema-cerejeira .footer a { color: #a61e4d; }
+body.tema-cerejeira .footer-base { color: #5c3a49; }
+/* cartão de destaque do nível (Ouro): o fundo escuro é .card-brilho */
+body.tema-cerejeira .card-brilho {
+  background-color: #ffffff;
+  box-shadow: 4px 4px 0 #ffc2d9;
+}
+body.tema-cerejeira .card-brilho h3,
+body.tema-cerejeira .card-brilho span,
+body.tema-cerejeira .card-brilho b,
+body.tema-cerejeira .card-brilho p {
+  color: #4a152c;
+  text-shadow: none;
+}
+/* etiqueta "Exemplo" dentro do cartão de destaque: texto branco sobre vinho */
+body.tema-cerejeira .card-brilho .etiqueta,
+body.tema-cerejeira .etiqueta {
+  background-color: #4a152c;
+  color: #ffffff;
+  text-shadow: none;
+}

@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>PvP Tracker | Cadastro</title>
+
+  <script src="./js/sessao.js"></script>
+
+  <link rel="stylesheet" href="./css/pvp.css" />
+  <link rel="icon" href="./assets/skin/cabeca.png" type="image/png" />
+</head>
+
+<body>
+  <!--header inicio-->
+  <header class="header">
+    <div class="container">
+      <a class="logo" href="index.html">PvP Tracker</a>
+      <ul class="navbar">
+        <li><a href="index.html">Início</a></li>
+        <li><a href="login.html">Entrar</a></li>
+      </ul>
+    </div>
+  </header>
+  <!--header fim-->
+
+  <div class="borda-grama" aria-hidden="true"></div>
+
+
+  <main class="pagina-form">
+    <div class="alerta_erro">
+      <div class="card_erro" id="cardErro">
+        <span id="mensagem_erro"></span>
+      </div>
+    </div>
+
+    <div class="card card-form">
+      <h2 class="form-title">Crie sua conta</h2>
+      <p class="form-sub">Comece no carvão e chegue à netherite.</p>
+      <div class="formulario">
+        <!--
+          Para inserir mais um campo, copie uma das inputs abaixo.
+          Assim que inserir vá para o script abaixo.
+        -->
+        <div class="campo">
+          <label for="codigo_input">Código de amigo:</label>
+          <input id="codigo_input" type="text" placeholder="Insira aqui seu código" />
+        </div>
+        <div class="campo">
+          <label for="nome_input">Nome:</label>
+          <input id="nome_input" type="text" placeholder="Seu nome" />
+        </div>
+        <div class="campo">
+          <label for="email_input">E-mail:</label>
+          <input id="email_input" type="email" placeholder="meuemail@provedor.com" />
+        </div>
+        <div class="campo">
+          <label for="cpf_input">CPF:</label>
+          <input id="cpf_input" type="text" placeholder="98413641071" />
+        </div>
+        <div class="campo">
+          <label for="senha_input">Senha:</label>
+          <input id="senha_input" type="password" placeholder="******" />
+        </div>
+        <div class="campo">
+          <label for="confirmacao_senha_input">Confirmação da senha:</label>
+          <input id="confirmacao_senha_input" type="password" placeholder="******" />
+        </div>
+        <button class="btn btn-primary btn-block" onclick="cadastrar()">Cadastrar</button>
+      </div>
+      <div id="div_aguardar" class="loading-div">
+        <img src="./assets/circle-loading.gif" id="loading-gif" alt="Carregando" />
+      </div>
+
+      <div id="div_erros_login"></div>
+
+      <p class="form-rodape">Já tem conta? <a href="login.html">Entrar</a></p>
+    </div>
+  </main>
+
+  <!--footer inicio-->
+  <footer class="footer">
+    <div class="container">
+      <a class="logo" href="index.html">PvP Tracker</a>
+    </div>
+  </footer>
+  <!--footer fim-->
+</body>
+
+</html>
+
+<script>
+
+  // Validações de formato. Usam só: length, includes, indexOf, endsWith,
+  // toLowerCase/toUpperCase, comparações e for com índice (material de aula).
+  // Retornam a mensagem de erro, ou "" quando o valor está correto.
+  function validarEmail(email) {
+    if (email.includes(" ")) {
+      return "O e-mail não pode ter espaços.";
+    }
+    if (!email.includes("@")) {
+      return "O e-mail precisa ter o caractere @.";
+    }
+    if (!(email.endsWith(".com") || email.endsWith(".br"))) {
+      return "O e-mail precisa terminar com .com ou .br.";
+    }
+    let indiceArroba = email.indexOf("@");
+    // Acha onde começa o ".com" ou o ".br" no e-mail
+    let indicePonto;
+    if (email.endsWith(".com")) {
+      indicePonto = email.indexOf(".com");
+    } else {
+      indicePonto = email.indexOf(".br");
+    }
+    if (indiceArroba == 0) {
+      return "O e-mail precisa ter texto antes do @.";
+    }
+    if (indicePonto - indiceArroba < 2) {
+      return "O e-mail precisa ter um domínio entre o @ e o .com/.br.";
+    }
+    return "";
+  }
+
+  // Confere a força da senha: 8 ou mais caracteres, sem espaços, com maiúscula, minúscula, número e símbolo.
+  function validarSenha(senha) {
+    if (senha.length < 8) {
+      return "A senha precisa ter pelo menos 8 caracteres.";
+    }
+    if (senha.includes(" ")) {
+      return "A senha não pode ter espaços.";
+    }
+    let numeros = "0123456789";
+    let simbolos = "!@#$%&*?-_.";
+    let temNumero = false;
+    let temSimbolo = false;
+    for (let i = 0; i < senha.length; i++) {
+      if (numeros.includes(senha[i])) {
+        temNumero = true;
+      }
+      if (simbolos.includes(senha[i])) {
+        temSimbolo = true;
+      }
+    }
+    if (senha == senha.toLowerCase()) {
+      return "A senha precisa ter pelo menos uma letra maiúscula.";
+    }
+    if (senha == senha.toUpperCase()) {
+      return "A senha precisa ter pelo menos uma letra minúscula.";
+    }
+    if (!temNumero) {
+      return "A senha precisa ter pelo menos um número.";
+    }
+    if (!temSimbolo) {
+      return "A senha precisa ter pelo menos um símbolo (ex.: ! @ # $ % & * ? - _ .).";
+    }
+    return "";
+  }
+
+  // Confere se o CPF tem 11 dígitos numéricos.
+  function validarCpf(cpf) {
+    if (cpf.length != 11) {
+      return "O CPF precisa ter 11 números.";
+    }
+    let numeros = "0123456789";
+    for (let i = 0; i < cpf.length; i++) {
+      if (!numeros.includes(cpf[i])) {
+        return "O CPF deve conter apenas números.";
+      }
+    }
+    return "";
+  }
+
+  // Roda as validações acima e devolve a primeira mensagem de erro (ou vazio, se estiver tudo certo).
+  function validarCampos(nome, email, senha, confirmacaoSenha, cpf) {
+    if (nome.replaceAll(" ", "").length < 2) {
+      return "O nome precisa ter pelo menos 2 letras.";
+    }
+    let erroEmail = validarEmail(email);
+    if (erroEmail != "") {
+      return erroEmail;
+    }
+    let erroSenha = validarSenha(senha);
+    if (erroSenha != "") {
+      return erroSenha;
+    }
+    if (senha != confirmacaoSenha) {
+      return "A confirmação da senha não é igual à senha.";
+    }
+    return validarCpf(cpf);
+  }
+
+  // Lê os campos, valida, envia para /usuarios/cadastrar e trata a resposta (sucesso mostra mensagem e vai para o login).
+  function cadastrar() {
+    // aguardar();
+
+    //Recupere o valor da nova input pelo nome do id
+    // Agora vá para o método fetch logo abaixo
+    var nomeVar = nome_input.value;
+    var emailVar = email_input.value;
+    var senhaVar = senha_input.value;
+    var confirmacaoSenhaVar = confirmacao_senha_input.value;
+    var codigoVar = codigo_input.value;
+    var cpfVar = cpf_input.value;
+
+    // Checagem de campos vazios: percorre cada campo, na ordem da tela.
+    // Um campo com só espaços conta como vazio. O primeiro vazio é destacado e a mensagem diz qual é.
+    let campos = [
+      { input: codigo_input, valor: codigoVar, nome: "Código de amigo" },
+      { input: nome_input, valor: nomeVar, nome: "Nome" },
+      { input: email_input, valor: emailVar, nome: "E-mail" },
+      { input: cpf_input, valor: cpfVar, nome: "CPF" },
+      { input: senha_input, valor: senhaVar, nome: "Senha" },
+      { input: confirmacao_senha_input, valor: confirmacaoSenhaVar, nome: "Confirmação da senha" },
+    ];
+    let vazio = null;
+    for (let i = 0; i < campos.length; i++) {
+      let semEspacos = campos[i].valor.replaceAll(" ", "");
+      if (semEspacos.length == 0) {
+        campos[i].input.parentElement.classList.add("invalido");
+        if (vazio == null) {
+          vazio = campos[i].nome;
+        }
+      } else {
+        campos[i].input.parentElement.classList.remove("invalido");
+      }
+    }
+    if (vazio != null) {
+      cardErro.style.display = "block";
+      mensagem_erro.innerHTML = "O campo " + vazio + " é obrigatório.";
+      setTimeout(sumirMensagem, 5000);
+      finalizarAguardar();
+      return false;
+    }
+
+    // Verificando o formato de nome, e-mail, senha e CPF
+    let erroValidacao = validarCampos(
+      nomeVar,
+      emailVar,
+      senhaVar,
+      confirmacaoSenhaVar,
+      cpfVar
+    );
+    if (erroValidacao != "") {
+      cardErro.style.display = "block";
+      mensagem_erro.innerHTML = erroValidacao;
+
+      finalizarAguardar();
+      return false;
+    }
+
+    // Enviando o valor da nova input. O servidor confere se o código de amigo existe e ainda não foi usado.
+    fetch("/usuarios/cadastrar", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        // crie um atributo que recebe o valor recuperado aqui
+        // Agora vá para o arquivo routes/usuario.js
+        nomeServer: nomeVar,
+        emailServer: emailVar,
+        senhaServer: senhaVar,
+        cpfServer: cpfVar,
+        codigoAmigoServer: codigoVar
+      }),
+    })
+      .then(function (resposta) {
+        console.log("resposta: ", resposta);
+
+        if (resposta.ok) {
+          cardErro.style.display = "block";
+
+          mensagem_erro.innerHTML =
+            "Cadastro realizado com sucesso! Redirecionando para tela de Login...";
+
+          setTimeout(() => {
+            window.location = "login.html";
+          }, "2000");
+
+          limparFormulario();
+          finalizarAguardar();
+        } else {
+          // mostra a mensagem que o servidor enviou (ex.: código de amigo inválido)
+          resposta.text().then((texto) => {
+            cardErro.style.display = "block";
+            mensagem_erro.innerHTML = texto;
+            finalizarAguardar();
+          });
+        }
+      })
+      .catch(function (resposta) {
+        console.log(`#ERRO: ${resposta}`);
+        finalizarAguardar();
+      });
+
+    return false;
+  }
+
+  // Esconde o cartão de mensagem de erro.
+  function sumirMensagem() {
+    cardErro.style.display = "none";
+  }
+</script>

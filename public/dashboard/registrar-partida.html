@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PvP Tracker | Registrar partida</title>
+    <link rel="stylesheet" href="../css/pvp.css">
+    <link rel="icon" href="../assets/skin/cabeca.png" type="image/png">
+    <script src="../js/sessao.js"></script>
+</head>
+
+<body onload="validarSessao()">
+    <header class="header">
+        <div class="container">
+            <a class="logo" href="../index.html">PvP Tracker</a>
+            <ul class="navbar">
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a class="ativo" href="registrar-partida.html">Registrar partida</a></li>
+                <li><a href="#" onclick="limparSessao()">Sair</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main class="secao">
+        <div class="container">
+            <h1 class="secao-titulo">Registrar partida</h1>
+            <p class="secao-sub">Partidas registradas aqui aparecem na dashboard.</p>
+
+            <section class="painel" style="display: grid; gap: 16px; max-width: 520px; margin: 0 auto;">
+                <label for="select_modo">Modalidade</label>
+                <select id="select_modo">
+                    <option value="1">Swords</option>
+                    <option value="2">Axe</option>
+                    <option value="3">UHC</option>
+                    <option value="4">SMP</option>
+                </select>
+                <label for="select_resultado">Resultado</label>
+                <select id="select_resultado">
+                    <option value="vitoria">Vitória</option>
+                    <option value="derrota">Derrota</option>
+                </select>
+                <label for="input_abates">Abates</label>
+                <input type="number" id="input_abates" min="0" step="1" value="0">
+                <label for="input_mortes">Mortes</label>
+                <input type="number" id="input_mortes" min="0" step="1" value="0">
+                <button class="btn btn-primary" onclick="registrarPartida()">Registrar partida</button>
+                <p id="feedback_partida" role="status"></p>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <a class="logo" href="../index.html">PvP Tracker</a>
+        </div>
+    </footer>
+
+    <script>
+        // Envia a partida (modo, resultado, abates e mortes). O id do usuário vem do login (sessionStorage).
+        function registrarPartida() {
+            fetch("/partidas", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    idUsuarioServer: Number(sessionStorage.ID_USUARIO),
+                    modoServer: Number(select_modo.value),
+                    resultadoServer: select_resultado.value,
+                    abatesServer: input_abates.value,
+                    mortesServer: input_mortes.value
+                })
+            }).then(function (resposta) {
+                if (resposta.ok) {
+                    feedback_partida.innerHTML = "Partida registrada com sucesso!";
+                } else {
+                    resposta.text().then(function (texto) {
+                        feedback_partida.innerHTML = texto;
+                    });
+                }
+            }).catch(function (erro) {
+                console.log(erro);
+                feedback_partida.innerHTML = "Erro de conexão com o servidor.";
+            });
+        }
+    </script>
+</body>
+
+</html>

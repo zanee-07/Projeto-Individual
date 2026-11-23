@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PvP Tracker | Em que modo você mais vence</title>
+    <link rel="stylesheet" href="../css/pvp.css">
+    <link rel="icon" href="../assets/skin/cabeca.png" type="image/png">
+    <script src="../js/sessao.js"></script>
+    <style>
+        .painel-dash {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: var(--e4) var(--e2) var(--e8);
+            display: grid;
+            gap: var(--e4);
+        }
+
+        .painel-dash h1 {
+            font-size: 28px;
+            margin: 0 0 var(--e1);
+        }
+
+        .painel-dash .intencao {
+            margin: 0;
+            color: var(--tinta-suave);
+            font-size: 17px;
+        }
+
+        .filtros {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--e2);
+            align-items: center;
+            font-size: 15px;
+        }
+
+        .filtros select {
+            margin-left: var(--e1);
+            padding: var(--e1) var(--e2);
+        }
+
+        .status {
+            font-size: 14px;
+            color: var(--tinta-suave);
+            margin: 0;
+        }
+
+        .kpis-dash {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: var(--e2);
+        }
+
+        .caixa {
+            background-color: var(--painel);
+            border: 2px solid #000;
+            border-bottom: 4px solid var(--linha);
+            padding: var(--e3);
+            display: grid;
+            gap: var(--e1);
+            align-content: start;
+        }
+
+        .caixa h2 {
+            font-size: 20px;
+            margin: 0;
+        }
+
+        .caixa small {
+            color: var(--tinta-suave);
+            font-size: 14px;
+        }
+
+        .kpi-rotulo {
+            font-family: var(--fonte-mini);
+            font-size: 12px;
+            text-transform: uppercase;
+            color: var(--tinta-suave);
+        }
+
+        .kpi-numero {
+            font-family: var(--fonte-bloco);
+            font-size: 40px;
+            line-height: 1.1;
+        }
+
+        .kpi-detalhe {
+            font-size: 14px;
+            color: var(--tinta-suave);
+        }
+
+        .kpi-referencia {
+            font-size: 14px;
+            border-top: 1px dashed var(--linha);
+            padding-top: var(--e1);
+            margin-top: var(--e1);
+        }
+
+        .bom {
+            color: var(--vitoria);
+            font-weight: 700;
+        }
+
+        .atencao {
+            color: #e0b341;
+            font-weight: 700;
+        }
+
+        .ruim {
+            color: var(--derrota);
+            font-weight: 700;
+        }
+
+        .graficos-dash {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--e4);
+        }
+
+        .barra-linha {
+            display: grid;
+            grid-template-columns: 90px 1fr 70px;
+            gap: var(--e1);
+            align-items: center;
+            font-size: 15px;
+        }
+
+        .barra-trilho {
+            background-color: #1e1e1e;
+            height: 18px;
+        }
+
+        .barra-preenchida {
+            height: 100%;
+            background-color: var(--verde);
+        }
+
+        .barra-linha span:last-child {
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .dias {
+            position: relative;
+            height: 200px;
+            display: grid;
+            grid-auto-flow: column;
+            grid-auto-columns: 1fr;
+            gap: var(--e2);
+            align-items: end;
+            border-bottom: 2px solid var(--linha);
+        }
+
+        .dia {
+            display: grid;
+            gap: var(--e1);
+            justify-items: center;
+            align-content: end;
+        }
+
+        .dia-barra {
+            width: 100%;
+            background-color: var(--verde);
+        }
+
+        .dia-valor {
+            font-size: 14px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .dia-nome {
+            font-size: 13px;
+            color: var(--tinta-suave);
+        }
+
+        .meta-linha {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 120px;
+            border-top: 2px dashed #e0b341;
+        }
+
+        .meta-rotulo {
+            position: absolute;
+            right: 0;
+            bottom: 124px;
+            font-size: 13px;
+            color: #e0b341;
+        }
+
+        .sequencia {
+            display: flex;
+            gap: var(--e1);
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .sequencia li {
+            flex: 1;
+            height: 40px;
+            border: 2px solid #000;
+        }
+
+        .sequencia .v {
+            background-color: var(--vitoria);
+        }
+
+        .sequencia .d {
+            background-color: var(--derrota);
+        }
+
+        .vazio {
+            text-align: center;
+            color: var(--tinta-suave);
+            padding: var(--e4) 0;
+        }
+
+        @media (max-width: 900px) {
+            .kpis-dash {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .graficos-dash {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .kpis-dash {
+                grid-template-columns: 1fr;
+            }
+
+            .barra-linha {
+                grid-template-columns: 70px 1fr 50px;
+            }
+        }
+    </style>
+</head>
+
+<body onload="validarSessao(); carregarDashboard();">
+    <header class="header">
+        <div class="container">
+            <a class="logo" href="../index.html">PvP Tracker</a>
+            <ul class="navbar">
+                <li><a class="ativo" href="dashboard.html">Dashboard</a></li>
+                <li><a href="registrar-partida.html">Registrar partida</a></li>
+                <li><a href="#" onclick="limparSessao()">Sair</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main class="painel-dash">
+
+        <section>
+            <h1>Em que modo você mais vence, e quanto falta para o próximo nível?</h1>
+            <p class="intencao">Mostra onde está o seu melhor desempenho e quanto falta para subir de nível.</p>
+        </section>
+
+        <section class="filtros" aria-label="Filtros">
+            <label>Período:
+                <select id="select_periodo" onchange="carregarDashboard()">
+                    <option value="7">Últimos 7 dias</option>
+                    <option value="30" selected>Últimos 30 dias</option>
+                    <option value="365">Último ano</option>
+                    <option value="0">Todo o histórico</option>
+                </select>
+            </label>
+            <label>Modo:
+                <select id="select_modo_filtro" onchange="carregarDashboard()">
+                    <option value="0" selected>Todos</option>
+                    <option value="1">Swords</option>
+                    <option value="2">Axe</option>
+                    <option value="3">UHC</option>
+                    <option value="4">SMP</option>
+                </select>
+            </label>
+        </section>
+
+        <p class="status" id="status_atualizacao" role="status">Carregando dados...</p>
+
+        <section class="kpis-dash" aria-label="Indicadores principais">
+            <div class="caixa">
+                <span class="kpi-rotulo">Taxa de vitória</span>
+                <span class="kpi-numero" id="kpi_taxa">—</span>
+                <span class="kpi-detalhe" id="kpi_taxa_detalhe"></span>
+                <span class="kpi-referencia" id="kpi_taxa_ref"></span>
+            </div>
+
+            <div class="caixa">
+                <span class="kpi-rotulo">K/D</span>
+                <span class="kpi-numero" id="kpi_kd">—</span>
+                <span class="kpi-detalhe" id="kpi_kd_detalhe"></span>
+                <span class="kpi-referencia" id="kpi_kd_ref"></span>
+            </div>
+
+            <div class="caixa">
+                <span class="kpi-rotulo">Nível atual</span>
+                <span class="kpi-numero" id="kpi_nivel">—</span>
+                <span class="kpi-detalhe" id="kpi_nivel_detalhe"></span>
+                <span class="kpi-referencia" id="kpi_nivel_ref"></span>
+            </div>
+
+            <div class="caixa">
+                <span class="kpi-rotulo">Partidas no período</span>
+                <span class="kpi-numero" id="kpi_partidas">—</span>
+                <span class="kpi-detalhe" id="kpi_partidas_detalhe"></span>
+                <span class="kpi-referencia" id="kpi_partidas_ref"></span>
+            </div>
+        </section>
+
+        <section class="graficos-dash" aria-label="Gráficos">
+            <div class="caixa">
+                <h2>Vitórias por modo</h2>
+                <small>Quantidade de vitórias no período selecionado. Do maior para o menor.</small>
+                <div id="grafico_modos"></div>
+            </div>
+
+            <div class="caixa">
+                <h2>Taxa de vitória por dia</h2>
+                <small>% de vitórias por dia, nos últimos dias com partida. A linha tracejada é a meta de 60%.</small>
+                <div class="dias" id="grafico_dias" role="img" aria-label="Taxa de vitória por dia"></div>
+            </div>
+        </section>
+
+        <section class="caixa" aria-label="Últimas partidas">
+            <h2>Últimas 10 partidas</h2>
+            <small>Da mais antiga (esquerda) para a mais recente (direita). Verde: vitória. Vermelho: derrota.</small>
+            <ol class="sequencia" id="sequencia_partidas"></ol>
+            <div id="lista_partidas"></div>
+        </section>
+
+        <p class="status" id="feedback_dashboard"></p>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <a class="logo" href="../index.html">PvP Tracker</a>
+        </div>
+    </footer>
+
+    <script>
+        var META_VITORIA = 60;          // % de referência (âncora) para a taxa de vitória
+        var INTERVALO_ATUALIZACAO = 10000; // atualiza a cada 10 segundos (tempo real)
+        // Guarda o timer da próxima atualização automática (para poder cancelar e reagendar).
+        var temporizador = null;
+
+        // Busca os dados no banco pela rota /dashboard-dados e desenha a tela
+        function carregarDashboard() {
+            var idUsuario = sessionStorage.ID_USUARIO;
+            if (idUsuario == undefined) {
+                return;
+            }
+
+            var dias = select_periodo.value;
+            var modo = select_modo_filtro.value;
+
+            fetch("/dashboard-dados/" + idUsuario + "?dias=" + dias + "&modo=" + modo)
+                .then(function (resposta) {
+                    if (!resposta.ok) {
+                        return resposta.text().then(function (texto) {
+                            throw new Error(texto);
+                        });
+                    }
+                    return resposta.json();
+                })
+                .then(function (dados) {
+                    desenharDashboard(dados);
+                    status_atualizacao.textContent = "Atualizado às " + new Date().toLocaleTimeString("pt-BR") + ". Atualiza sozinho a cada 10 segundos.";
+                    feedback_dashboard.textContent = "";
+                })
+                .catch(function (erro) {
+                    console.log(erro);
+                    feedback_dashboard.textContent = "Não foi possível carregar os dados: " + erro.message;
+                })
+                .finally(function () {
+                    // agenda a próxima atualização; cancela a anterior, se existir
+                    if (temporizador != null) {
+                        clearTimeout(temporizador);
+                    }
+                    temporizador = setTimeout(carregarDashboard, INTERVALO_ATUALIZACAO);
+                });
+        }
+
+        // Preenche a tela com o JSON recebido: KPIs, nível, gráfico de modos, taxa por dia e últimas partidas.
+        function desenharDashboard(d) {
+            var k = d.kpis;
+
+            // KPIs
+            if (k.partidas == 0) {
+                kpi_taxa.textContent = "—";
+                kpi_kd.textContent = "—";
+                kpi_partidas.textContent = "0";
+                kpi_partidas_detalhe.textContent = "Nenhuma partida no período selecionado.";
+                kpi_taxa_detalhe.textContent = "";
+                kpi_kd_detalhe.textContent = "";
+                kpi_taxa_ref.textContent = "";
+                kpi_kd_ref.textContent = "";
+            } else {
+                kpi_taxa.textContent = k.taxaVitoria + "%";
+                kpi_taxa_detalhe.textContent = k.vitorias + " vitórias em " + k.partidas + " partidas";
+                kpi_taxa_ref.innerHTML = k.taxaVitoria >= META_VITORIA
+                    ? '<span class="bom">Acima da meta de ' + META_VITORIA + '%</span>'
+                    : '<span class="ruim">Abaixo da meta de ' + META_VITORIA + '%</span>';
+
+                kpi_kd.textContent = String(k.kd).replace(".", ",");
+                kpi_kd_detalhe.textContent = k.abates + " abates por " + k.mortes + " mortes";
+                kpi_kd_ref.textContent = k.kd >= 1 ? "Mais abates que mortes" : "Mais mortes que abates";
+
+                kpi_partidas.textContent = String(k.partidas);
+                kpi_partidas_detalhe.textContent = k.vitorias + " vitórias e " + k.derrotas + " derrotas";
+                kpi_partidas_ref.textContent = "";
+            }
+
+            // Nível: mostra o atual e quanto falta para o próximo
+            kpi_nivel.textContent = d.nivel.atual || "Sem nível";
+            kpi_nivel_detalhe.textContent = d.nivel.vitoriasTotais + " vitórias no total";
+            kpi_nivel_ref.innerHTML = d.nivel.proximo
+                ? "Faltam <b>" + d.nivel.faltam + " vitórias</b> para " + d.nivel.proximo
+                : "Nível máximo alcançado";
+
+            // Gráfico de modos
+            grafico_modos.innerHTML = "";
+            if (d.modos.length == 0) {
+                grafico_modos.innerHTML = '<p class="vazio">Sem vitórias no período.</p>';
+            }
+            var maior = d.modos.length > 0 ? d.modos[0].vitorias : 1;
+            d.modos.forEach(function (m) {
+                var linha = document.createElement("div");
+                linha.className = "barra-linha";
+                linha.innerHTML =
+                    "<span>" + m.modo + "</span>" +
+                    '<div class="barra-trilho"><div class="barra-preenchida" style="width: ' + (m.vitorias * 100 / maior) + '%"></div></div>' +
+                    "<span>" + m.vitorias + "</span>";
+                grafico_modos.appendChild(linha);
+            });
+
+            // Gráfico de taxa por dia, com a meta como âncora
+            grafico_dias.innerHTML = '<div class="meta-linha"></div><span class="meta-rotulo">Meta ' + META_VITORIA + '%</span>';
+            if (d.dias.length == 0) {
+                grafico_dias.innerHTML += '<p class="vazio">Sem partidas no período.</p>';
+            }
+            d.dias.forEach(function (dia) {
+                var coluna = document.createElement("div");
+                coluna.className = "dia";
+                var altura = dia.taxa == null ? 0 : dia.taxa;
+                coluna.innerHTML =
+                    '<span class="dia-valor">' + (dia.taxa == null ? "—" : dia.taxa + "%") + "</span>" +
+                    '<div class="dia-barra" style="height: ' + (altura * 2) + 'px"></div>' +
+                    '<span class="dia-nome">' + dia.dia + "</span>";
+                grafico_dias.appendChild(coluna);
+            });
+
+            // Últimas partidas
+            sequencia_partidas.innerHTML = "";
+            lista_partidas.innerHTML = "";
+            d.ultimas.forEach(function (u) {
+                var bloco = document.createElement("li");
+                bloco.className = u.resultado == "vitoria" ? "v" : "d";
+                bloco.title = u.modo + ": " + (u.resultado == "vitoria" ? "vitória" : "derrota");
+                sequencia_partidas.appendChild(bloco);
+            });
+            if (d.ultimas.length == 0) {
+                lista_partidas.innerHTML = '<p class="vazio">Nenhuma partida registrada ainda.</p>';
+            }
+        }
+    </script>
+</body>
+
+</html>

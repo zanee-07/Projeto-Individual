@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PvP Tracker | Zanee</title>
+
+    <script src="./js/sessao.js"></script>
+
+    <link rel="stylesheet" href="./css/pvp.css">
+    <link rel="icon" href="./assets/skin/cabeca.png" type="image/png">
+</head>
+
+<!--
+    COMO COLOCAR SUAS MÍDIAS
+    1. Salve seus arquivos em public/assets/midia/ (ex.: clutch.mp4, vitoria.gif, print1.png).
+    2. Procure os comentários "TROQUE" abaixo.
+    3. Substitua o <div class="midia midia-vazia">...</div> por um destes:
+         vídeo: <div class="midia"><video src="assets/midia/clutch.mp4" controls muted loop></video></div>
+         gif ou imagem: <div class="midia"><img src="assets/midia/vitoria.gif" alt="Descreva a cena"></div>
+-->
+
+<body>
+    <header class="header">
+        <div class="container">
+            <a class="logo" href="index.html">PvP Tracker</a>
+            <ul class="navbar">
+                <li class="nav-principal"><a href="#modos">Modos</a></li>
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#clipes">Clipes</a></li>
+                <li><a href="#niveis">Níveis</a></li>
+                <li><a href="treino-wtap-basico.html">Treino</a></li>
+                <li><a href="login.html">Entrar</a></li>
+                <li><a class="btn btn-primary sem-seta" href="cadastro.html">Criar conta</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <div class="faixa-aviso">
+        Site pessoal da <b>Zanee</b>: PvP de Minecraft em <b>Swords, Axe, UHC e SMP</b>
+    </div>
+
+    <main>
+        <!-- HERO: quem é, o que faz e para quem, com o próximo passo logo abaixo.
+             TROQUE (opcional): para usar um vídeo seu de fundo, coloque logo abaixo:
+             <video class="hero-video" src="assets/midia/fundo.mp4" autoplay muted loop playsinline></video> -->
+        <section class="hero">
+            <img class="hero-video" src="assets/midia/fundo-hero.gif" alt="" aria-hidden="true">
+            <div class="hero-conteudo">
+                <div class="container">
+                    <h1>Acompanhe o PvP de Minecraft da Zanee.</h1>
+                    <div>
+                        <p class="hero-texto">Veja os clipes guardados, as estatísticas de cada partida e o nível dela
+                            subir do carvão até a netherite.</p>
+                        <div class="hero-acoes">
+                            <a class="btn btn-primary" href="cadastro.html">Criar minha conta</a>
+                            <a class="btn btn-contorno" href="#modos">Ver os modos</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SOBRE: quem é a pessoa por trás do site (confiança antes do contato) -->
+        <section class="secao destaque" id="sobre">
+            <div class="container destaque-grid">
+                <div class="midia-moldura">
+                    <!-- TROQUE: uma foto sua, um print de partida ou um gif (16:9) -->
+                    <div class="midia">
+                        <img src="assets/midia/sobre.gif" alt="Gif de partida da Zanee">
+                    </div>
+                </div>
+                <div>
+                    <h2>Quem joga por trás deste site</h2>
+                    <p>Eu sou a Zanee, jogadora de PvP de Minecraft e estudante de Análise e Desenvolvimento de
+                        Sistemas. Este site é o meu diário de partidas: cada vitória, cada derrota e cada clipe
+                        guardado fica registrado aqui.</p>
+                    <p>A ideia é simples: acompanhar a minha própria evolução ao longo do tempo, sem comparar com
+                        ninguém.</p>
+                    <a class="btn btn-primary" href="#clipes">Ver os clipes</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- MODOS: os quatro modos em que eu jogo (o que o site oferece, fácil de achar) -->
+        <section class="secao secao-preta" id="modos">
+            <div class="container">
+                <h2 class="secao-titulo">Os modos que eu jogo</h2>
+                <p class="secao-sub">Cada modo tem o seu jeito de combater. Registro as minhas partidas, separadas
+                    por modo.</p>
+
+                <ol class="modos-grid">
+                    <li class="card-modo">
+                        <img class="modo-icone" src="assets/modos/swords.png" alt="" aria-hidden="true">
+                        <h3>Swords</h3>
+                        <p>Combate corpo a corpo com espada: leitura de movimento, timing e controle de distância.</p>
+                        <a href="#clipe-swords">Ver clipes de Swords</a>
+                    </li>
+                    <li class="card-modo">
+                        <img class="modo-icone" src="assets/modos/axe.png" alt="" aria-hidden="true">
+                        <h3>Axe</h3>
+                        <p>Machado que quebra o escudo: a troca de golpes decide quem fica de pé.</p>
+                        <a href="#clipe-axe">Ver clipes de Axe</a>
+                    </li>
+                    <li class="card-modo">
+                        <img class="modo-icone" src="assets/modos/uhc.png" alt="" aria-hidden="true">
+                        <h3>UHC</h3>
+                        <p>Ultra Hardcore: sem regeneração natural, cada cura e cada comida contam.</p>
+                        <a href="#clipe-uhc">Ver clipes de UHC</a>
+                    </li>
+                    <li class="card-modo">
+                        <img class="modo-icone" src="assets/modos/smp.png" alt="" aria-hidden="true">
+                        <h3>SMP</h3>
+                        <p>Survival multiplayer: o combate acontece no mundo aberto, com recursos e território em jogo.</p>
+                        <a href="#clipe-smp">Ver clipes de SMP</a>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- CLIPES POR MODO: clique no modo e o vídeo ao lado muda (só CSS) -->
+        <section class="secao" id="clipes">
+            <div class="container">
+                <h2 class="secao-titulo">Clipes guardados</h2>
+                <p class="secao-sub">Os melhores momentos de cada modo, do clutch à virada de última hora.</p>
+
+                <div class="clipes">
+                    <ul class="clipes-lista">
+                        <li><a href="#clipe-swords"><img class="modo-icone" src="assets/modos/swords.png" alt="" aria-hidden="true">Swords</a></li>
+                        <li><a href="#clipe-axe"><img class="modo-icone" src="assets/modos/axe.png" alt="" aria-hidden="true">Axe</a></li>
+                        <li><a href="#clipe-uhc"><img class="modo-icone" src="assets/modos/uhc.png" alt="" aria-hidden="true">UHC</a></li>
+                        <li><a href="#clipe-smp"><img class="modo-icone" src="assets/modos/smp.png" alt="" aria-hidden="true">SMP</a></li>
+                    </ul>
+                    <div class="clipes-tela">
+                        <div class="clipe" id="clipe-swords">
+                            <!-- TROQUE: clipe de Swords -->
+                            <div class="midia midia-vazia">
+                                <b>Clipe de Swords</b>
+                                <code>assets/midia/swords.mp4</code>
+                            </div>
+                            <h3>Swords</h3>
+                        </div>
+                        <div class="clipe" id="clipe-axe">
+                            <!-- TROQUE: clipe de Axe -->
+                            <div class="midia midia-vazia">
+                                <b>Clipe de Axe</b>
+                                <code>assets/midia/axe.mp4</code>
+                            </div>
+                            <h3>Axe</h3>
+                        </div>
+                        <div class="clipe" id="clipe-uhc">
+                            <!-- TROQUE: clipe de UHC -->
+                            <div class="midia midia-vazia">
+                                <b>Clipe de UHC</b>
+                                <code>assets/midia/uhc.mp4</code>
+                            </div>
+                            <h3>UHC</h3>
+                        </div>
+                        <div class="clipe" id="clipe-smp">
+                            <!-- TROQUE: clipe de SMP -->
+                            <div class="midia midia-vazia">
+                                <b>Clipe de SMP</b>
+                                <code>assets/midia/smp.mp4</code>
+                            </div>
+                            <h3>SMP</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NÍVEIS: 5 níveis, cada um com um minério (imagens em assets/minerios) -->
+        <section class="secao secao-niveis" id="niveis">
+            <div class="particulas" aria-hidden="true"></div>
+            <div class="container">
+                <div class="nivel-grid">
+                    <div>
+                        <h2 class="titulo-amarelo">Do carvão à netherite</h2>
+                        <p class="texto-suave">Meu nível é um minério. Quanto mais eu evoluo no PvP, mais raro ele
+                            fica, do carvão até a netherite.</p>
+                        <a class="btn btn-destaque" href="cadastro.html">Começar no carvão</a>
+                    </div>
+
+                    <div class="card-brilho">
+                        <span class="minerio minerio-ouro" role="img" aria-label="Minério de ouro"></span>
+                        <h3>Nível Ouro</h3>
+                        <span class="etiqueta">Exemplo</span>
+                        <div class="card-brilho-rodape">
+                            <span>Próximo: Diamante</span>
+                            <b>Nível 3</b>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- os 5 níveis: passe o mouse para ver a animação de cada minério.
+                     --i é a ordem de entrada (cada card aparece um pouco depois do anterior) -->
+                <ol class="niveis">
+                    <li class="nivel-card n-carvao" style="--i: 0">
+                        <div class="nivel-bloco"><span class="minerio minerio-carvao"></span></div>
+                        <span class="nivel-num">Nível 1</span>
+                        <b>Carvão</b>
+                        <em>Toda jornada começa aqui.</em>
+                    </li>
+                    <li class="nivel-card n-ferro" style="--i: 1">
+                        <div class="nivel-bloco"><span class="minerio minerio-ferro"></span></div>
+                        <span class="nivel-num">Nível 2</span>
+                        <b>Ferro</b>
+                        <em>Firme e confiável.</em>
+                    </li>
+                    <li class="nivel-card n-ouro" style="--i: 2">
+                        <div class="nivel-bloco"><span class="minerio minerio-ouro"></span></div>
+                        <span class="nivel-num">Nível 3</span>
+                        <b>Ouro</b>
+                        <em>Brilha para quem insiste.</em>
+                    </li>
+                    <li class="nivel-card n-diamante" style="--i: 3">
+                        <div class="nivel-bloco"><span class="minerio minerio-diamante"></span></div>
+                        <span class="nivel-num">Nível 4</span>
+                        <b>Diamante</b>
+                        <em>Poucos chegam tão fundo.</em>
+                    </li>
+                    <li class="nivel-card n-netherite" style="--i: 4">
+                        <div class="nivel-bloco"><span class="minerio minerio-netherite"></span></div>
+                        <span class="nivel-num">Nível 5</span>
+                        <b>Netherite</b>
+                        <em>O topo. Forjado no fogo.</em>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- COMO FUNCIONA: três passos claros até o cadastro (próximo passo visível) -->
+        <section class="secao secao-preta" id="como-funciona">
+            <div class="container">
+                <h2 class="secao-titulo">Como funciona</h2>
+                <p class="secao-sub">Das partidas registradas à evolução acompanhada, em três passos.</p>
+
+                <ol class="passos">
+                    <li>
+                        <span class="passo-num">1</span>
+                        <h3>Eu registro as partidas</h3>
+                        <p>Depois de cada partida, anoto o modo, o resultado e os abates. Leva poucos segundos.</p>
+                    </li>
+                    <li>
+                        <span class="passo-num">2</span>
+                        <h3>Um amigo se cadastra</h3>
+                        <p>Quem recebe o meu código de amigo cria a conta e entra no mesmo acompanhamento.</p>
+                    </li>
+                    <li>
+                        <span class="passo-num">3</span>
+                        <h3>Acompanhamos a evolução</h3>
+                        <p>Eu ou ele vemos o nível, a taxa de vitória e o K/D subirem partida a partida.</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- GALERIA: prints e gifs das partidas -->
+        <section class="secao" id="galeria">
+            <div class="container">
+                <h2 class="secao-titulo">Galeria</h2>
+                <p class="secao-sub">Prints e gifs das minhas partidas.</p>
+
+                <div class="galeria">
+                    <!-- TROQUE: cada card abaixo recebe uma imagem ou gif seu -->
+                    <div class="card-midia">
+                        <div class="midia"><img src="assets/midia/secret-wars-time.jpg" alt="Time do Secret Wars posando junto"></div>
+                        <div class="card-midia-texto"><span class="etiqueta">SMP</span><p>O time do Secret Wars reunido.</p></div>
+                    </div>
+                    <div class="card-midia">
+                        <div class="midia"><img src="assets/midia/secret-wars-vitoria.jpg" alt="Arte da vitória no Secret Wars"></div>
+                        <div class="card-midia-texto"><span class="etiqueta">SMP</span><p>Arte da vitória no Secret Wars.</p></div>
+                    </div>
+                    <div class="card-midia">
+                        <div class="midia"><img src="assets/midia/baw-eventos-time.jpg" alt="Time do evento BAW"></div>
+                        <div class="card-midia-texto"><span class="etiqueta">SMP</span><p>Time do evento BAW.</p></div>
+                    </div>
+                    <div class="card-midia">
+                        <div class="midia"><img src="assets/midia/pre-guerra-aurora.png" alt="Pré-guerra da Aurora Vitae"></div>
+                        <div class="card-midia-texto"><span class="etiqueta">SMP</span><p>Pré-guerra da Aurora Vitae.</p></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CHAMADA FINAL: o próximo passo, de novo, no fim da página -->
+        <section class="secao secao-noite cta">
+            <div class="container">
+                <h2>Comece a acompanhar o meu PvP</h2>
+                <p>Crie sua conta e visualize as partidas hoje.</p>
+                <a class="btn btn-primary" href="cadastro.html">Criar minha conta</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <a class="logo" href="index.html">PvP Tracker</a>
+                    <p style="margin-top: 16px;">Site pessoal da Zanee para acompanhar o PvP de Minecraft. Site de fã,
+                        sem ligação oficial com a Mojang ou a Microsoft.</p>
+                </div>
+                <div>
+                    <h4>Site</h4>
+                    <ul>
+                        <li><a href="#sobre">Sobre</a></li>
+                        <li><a href="#modos">Modos</a></li>
+                        <li><a href="#clipes">Clipes</a></li>
+                        <li><a href="#niveis">Níveis</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Conta</h4>
+                    <ul>
+                        <li><a href="login.html">Entrar</a></li>
+                        <li><a href="cadastro.html">Criar conta</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>
