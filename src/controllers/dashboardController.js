@@ -44,17 +44,15 @@ function calcularNivel(niveis, vitoriasTotais) {
     };
 }
 
-// GET /dashboard-dados/:idUsuario?dias=30&modo=0
+// GET /dashboard-dados?dias=30&modo=0
+// Dashboard única: sempre mostra os dados da dona (DONA_ID do .env; padrão 1).
 // dias: 0 = todo o histórico. modo: 0 = todos os modos (1 Swords, 2 Axe, 3 UHC, 4 SMP).
 function buscar(req, res) {
-    var idUsuario = req.params.idUsuario;
+    // A dashboard é única: o id vem do servidor (dona), nunca da URL
+    var idUsuario = process.env.DONA_ID || 1;
     var dias = req.query.dias == undefined ? 30 : req.query.dias;
     var modo = req.query.modo == undefined ? 0 : req.query.modo;
 
-    if (!ehInteiroNaoNegativo(idUsuario)) {
-        res.status(400).send("Usuário inválido.");
-        return;
-    }
     if (!ehInteiroNaoNegativo(dias) || !ehInteiroNaoNegativo(modo)) {
         res.status(400).send("Período ou modo inválido.");
         return;

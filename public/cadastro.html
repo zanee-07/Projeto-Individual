@@ -195,6 +195,7 @@
   // Lê os campos, valida, envia para /usuarios/cadastrar e trata a resposta (sucesso mostra mensagem e vai para o login).
   function cadastrar() {
     // aguardar();
+    cardErro.classList.remove("sucesso"); // volta ao vermelho em caso de erro
 
     //Recupere o valor da nova input pelo nome do id
     // Agora vá para o método fetch logo abaixo
@@ -272,6 +273,7 @@
 
         if (resposta.ok) {
           cardErro.style.display = "block";
+          cardErro.classList.add("sucesso"); // cartão verde
 
           mensagem_erro.innerHTML =
             "Cadastro realizado com sucesso! Redirecionando para tela de Login...";

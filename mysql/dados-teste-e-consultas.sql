@@ -307,13 +307,18 @@ GROUP BY m.id, m.nome
 ORDER BY vitorias DESC;
 
 -- Partidas e vitórias por dia (gráfico de taxa por dia), últimos 7 dias com partida
-SELECT DATE_FORMAT(DATE(p.data_hora), '%d/%m') AS dia,
-       COUNT(*) AS partidas,
-       SUM(CASE WHEN p.resultado = 'vitoria' THEN 1 ELSE 0 END) AS vitorias
-FROM partida p
-WHERE p.fk_dona = 1
-GROUP BY DATE(p.data_hora)
-ORDER BY DATE(p.data_hora) DESC
+SELECT DATE_FORMAT(d.dia_data, '%d/%m') AS dia,
+       d.partidas,
+       d.vitorias
+FROM (
+    SELECT DATE(p.data_hora) AS dia_data,
+           COUNT(*) AS partidas,
+           SUM(CASE WHEN p.resultado = 'vitoria' THEN 1 ELSE 0 END) AS vitorias
+    FROM partida p
+    WHERE p.fk_dona = 1
+    GROUP BY DATE(p.data_hora)
+) d
+ORDER BY d.dia_data DESC
 LIMIT 7;
 
 -- Participações por lado (aliado x inimigo) nas partidas da dona

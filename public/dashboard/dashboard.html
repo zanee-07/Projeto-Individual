@@ -351,15 +351,11 @@
 
         // Busca os dados no banco pela rota /dashboard-dados e desenha a tela
         function carregarDashboard() {
-            var idUsuario = sessionStorage.ID_USUARIO;
-            if (idUsuario == undefined) {
-                return;
-            }
 
             var dias = select_periodo.value;
             var modo = select_modo_filtro.value;
 
-            fetch("/dashboard-dados/" + idUsuario + "?dias=" + dias + "&modo=" + modo)
+            fetch("/dashboard-dados?dias=" + dias + "&modo=" + modo)
                 .then(function (resposta) {
                     if (!resposta.ok) {
                         return resposta.text().then(function (texto) {
@@ -370,7 +366,7 @@
                 })
                 .then(function (dados) {
                     desenharDashboard(dados);
-                    status_atualizacao.textContent = "Atualizado às " + new Date().toLocaleTimeString("pt-BR") + ". Atualiza sozinho a cada 10 segundos.";
+                    status_atualizacao.textContent = "Atualizado às " + new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }) + ". Atualiza sozinho a cada 10 segundos.";
                     feedback_dashboard.textContent = "";
                 })
                 .catch(function (erro) {

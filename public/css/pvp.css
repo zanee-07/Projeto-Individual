@@ -1872,6 +1872,13 @@ video {
   border: 2px solid var(--derrota);
 }
 
+/* mensagem de sucesso: mesmo cartão, em verde */
+.card_erro.sucesso {
+  color: #d9ffd6;
+  background-color: #14401a;
+  border-color: var(--vitoria);
+}
+
 .display-none  { display: none; }
 .display-block { display: block; }
 

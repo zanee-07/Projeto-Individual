@@ -17,6 +17,12 @@ function ehInteiroPositivo(valor) {
 
 // Recebe os dados da partida, valida e manda para o model (mesmo caminho do cadastro).
 function registrarPartida(req, res) {
+    // Só a dona registra partidas: qualquer outro usuário recebe 403
+    if (Number(req.body.idUsuarioServer) != Number(process.env.DONA_ID || 1)) {
+        res.status(403).send("Apenas a dona pode registrar partidas.");
+        return;
+    }
+
     var idUsuario = req.body.idUsuarioServer;
     var idModo = req.body.modoServer;
     var resultado = req.body.resultadoServer;

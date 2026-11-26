@@ -6,7 +6,10 @@ function validarSessao() {
     var b_usuario = document.getElementById("b_usuario");
 
     if (email != null && nome != null) {
-        b_usuario.innerHTML = nome;
+        // só mostra o nome se a página tiver o elemento (nem todas as telas têm)
+        if (b_usuario) {
+            b_usuario.innerHTML = nome;
+        }
     } else {
         window.location = "../login.html";
     }

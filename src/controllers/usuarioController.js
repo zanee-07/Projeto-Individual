@@ -25,7 +25,8 @@ function autenticar(req, res) {
                             id: resultadoAutenticar[0].id,
                             email: resultadoAutenticar[0].email,
                             nome: resultadoAutenticar[0].nome,
-                            cpf: resultadoAutenticar[0].cpf
+                            cpf: resultadoAutenticar[0].cpf,
+                            ehDona: resultadoAutenticar[0].id == (process.env.DONA_ID || 1)
                         });
                     } else if (resultadoAutenticar.length == 0) {
                         res.status(403).send("Email e/ou senha inválido(s)");
@@ -37,7 +38,7 @@ function autenticar(req, res) {
                 function (erro) {
                     console.log(erro);
                     console.log("\nHouve um erro ao realizar o login! Erro: ", erro.sqlMessage);
-                    res.status(500).json(erro.sqlMessage);
+                    res.status(500).send("Não foi possível entrar agora. Tente novamente.");
                 }
             );
     }
@@ -166,7 +167,18 @@ function cadastrar(req, res) {
                         "\nHouve um erro ao realizar o cadastro! Erro: ",
                         erro.sqlMessage
                     );
-                    res.status(500).json(erro.sqlMessage);
+                    // Erro de dado repetido (CPF ou e-mail já cadastrados): mensagem em português
+                    if (erro.code == "ER_DUP_ENTRY") {
+                        let mensagem = "Este dado já está cadastrado.";
+                        if (erro.sqlMessage.includes("cpf")) {
+                            mensagem = "Este CPF já está cadastrado.";
+                        } else if (erro.sqlMessage.includes("email")) {
+                            mensagem = "Este e-mail já está cadastrado.";
+                        }
+                        res.status(400).send(mensagem);
+                    } else {
+                        res.status(500).send("Não foi possível concluir o cadastro. Tente novamente.");
+                    }
                 }
             );
     }

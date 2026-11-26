@@ -3,8 +3,8 @@ var router = express.Router();
 
 var dashboardController = require("../controllers/dashboardController");
 
-// GET /dashboard-dados/:idUsuario?dias=30&modo=0
-router.get("/:idUsuario", function (req, res) {
+// GET /dashboard-dados?dias=30&modo=0 (sempre os dados da dona)
+router.get("/", function (req, res) {
     dashboardController.buscar(req, res);
 });
 
