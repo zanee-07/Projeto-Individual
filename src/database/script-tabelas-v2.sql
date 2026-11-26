@@ -60,30 +60,31 @@ CREATE TABLE nivel (
 -- Uma partida, sempre da dona (fk_dona). O resultado vale para aliados e inimigos.
 -- A dona entra em participacao em toda partida, com lado = 'aliado' (regra da aplicação,
 -- gravada na mesma transação do INSERT em partida).
+-- Abates e mortes são da dona, em cada partida (por isso ficam aqui).
 CREATE TABLE partida (
     id INT PRIMARY KEY AUTO_INCREMENT,
     fk_dona INT NOT NULL,
     fk_modo INT NOT NULL,
     data_hora DATETIME NOT NULL,
     resultado VARCHAR(10) NOT NULL,
+    abates INT NOT NULL DEFAULT 0,
+    mortes INT NOT NULL DEFAULT 0,
     atualizado_em DATETIME,
     CONSTRAINT chkResultado CHECK (resultado IN ('vitoria', 'derrota')),
+    CONSTRAINT chkAbates CHECK (abates >= 0),
+    CONSTRAINT chkMortes CHECK (mortes >= 0),
     CONSTRAINT fkPartidaDona FOREIGN KEY (fk_dona) REFERENCES usuario(id),
     CONSTRAINT fkPartidaModo FOREIGN KEY (fk_modo) REFERENCES modo(id)
 );
 
 -- N:N entre usuario e partida: cada jogador cadastrado que esteve na partida.
--- lado: se era aliado ou inimigo. Abates e mortes são de cada jogador.
+-- lado: se era aliado ou inimigo.
 CREATE TABLE participacao (
     fk_usuario INT NOT NULL,
     fk_partida INT NOT NULL,
     lado VARCHAR(10) NOT NULL,
-    abates INT NOT NULL DEFAULT 0,
-    mortes INT NOT NULL DEFAULT 0,
     CONSTRAINT pfParticipacao PRIMARY KEY (fk_usuario, fk_partida),
     CONSTRAINT chkLado CHECK (lado IN ('aliado', 'inimigo')),
-    CONSTRAINT chkAbates CHECK (abates >= 0),
-    CONSTRAINT chkMortes CHECK (mortes >= 0),
     CONSTRAINT fkParticipacaoUsuario FOREIGN KEY (fk_usuario) REFERENCES usuario(id),
     CONSTRAINT fkParticipacaoPartida FOREIGN KEY (fk_partida) REFERENCES partida(id)
 );

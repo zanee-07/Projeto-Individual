@@ -18,19 +18,17 @@ function resumo(idUsuario, dias, modo) {
     return database.executar(instrucao, [idUsuario, dias, dias, modo, modo]);
 }
 
-// Abates e mortes do período: as linhas de participacao em que o usuário jogou
+// Abates e mortes do período: ficam na própria partida (são só da dona)
 function abatesMortes(idUsuario, dias, modo) {
     var instrucao = `
-        SELECT SUM(pa.abates) AS abates, SUM(pa.mortes) AS mortes
-        FROM participacao pa
-        JOIN partida p ON p.id = pa.fk_partida
-        WHERE pa.fk_usuario = ?
-          AND p.fk_dona = ?
+        SELECT SUM(p.abates) AS abates, SUM(p.mortes) AS mortes
+        FROM partida p
+        WHERE p.fk_dona = ?
           AND (? = 0 OR TIMESTAMPDIFF(DAY, p.data_hora, NOW()) <= ?)
           AND (? = 0 OR p.fk_modo = ?);
     `;
     console.log("Executando a instrução SQL: \n" + instrucao);
-    return database.executar(instrucao, [idUsuario, idUsuario, dias, dias, modo, modo]);
+    return database.executar(instrucao, [idUsuario, dias, dias, modo, modo]);
 }
 
 // Vitórias de todo o histórico, para calcular o nível atual
@@ -67,37 +65,38 @@ function vitoriasPorModo(idUsuario, dias) {
     return database.executar(instrucao, [idUsuario, dias, dias]);
 }
 
-// Partidas e vitórias por dia (últimos 7 dias com partida)
-function porDia(idUsuario, modo) {
-    // Subconsulta: agrupa por dia (DATE) e formata o rótulo por fora, para o MySQL aceitar em ONLY_FULL_GROUP_BY
+// Vitórias e derrotas ao longo do período: por dia (períodos curtos) ou por mês (períodos longos).
+// porMes = true agrupa pelo primeiro dia do mês; o rótulo é formatado por fora do GROUP BY (ONLY_FULL_GROUP_BY).
+function serie(idUsuario, dias, modo, porMes) {
+    var agrupamento = porMes ? "DATE(DATE_FORMAT(p.data_hora, '%Y-%m-01'))" : "DATE(p.data_hora)";
+    var rotulo = porMes ? "DATE_FORMAT(d.periodo, '%m/%Y')" : "DATE_FORMAT(d.periodo, '%d/%m')";
     var instrucao = `
-        SELECT DATE_FORMAT(d.dia_data, '%d/%m') AS dia,
-               d.partidas,
-               d.vitorias
+        SELECT ${rotulo} AS rotulo, d.vitorias, d.derrotas, d.abates, d.mortes
         FROM (
-            SELECT DATE(p.data_hora) AS dia_data,
-                   COUNT(*) AS partidas,
-                   SUM(CASE WHEN p.resultado = 'vitoria' THEN 1 ELSE 0 END) AS vitorias
+            SELECT ${agrupamento} AS periodo,
+                   SUM(p.resultado = 'vitoria') AS vitorias,
+                   SUM(p.resultado = 'derrota') AS derrotas,
+                   SUM(p.abates) AS abates,
+                   SUM(p.mortes) AS mortes
             FROM partida p
             WHERE p.fk_dona = ?
+              AND (? = 0 OR TIMESTAMPDIFF(DAY, p.data_hora, NOW()) <= ?)
               AND (? = 0 OR p.fk_modo = ?)
-            GROUP BY DATE(p.data_hora)
+            GROUP BY ${agrupamento}
         ) d
-        ORDER BY d.dia_data DESC
-        LIMIT 7;
+        ORDER BY d.periodo;
     `;
     console.log("Executando a instrução SQL: \n" + instrucao);
-    return database.executar(instrucao, [idUsuario, modo, modo]);
+    return database.executar(instrucao, [idUsuario, dias, dias, modo, modo]);
 }
 
 // Últimas 10 partidas do usuário, da mais recente para a mais antiga
 function ultimas(idUsuario) {
     var instrucao = `
-        SELECT m.nome AS modo, p.resultado, pa.abates, pa.mortes,
+        SELECT m.nome AS modo, p.resultado, p.abates, p.mortes,
                DATE_FORMAT(p.data_hora, '%d/%m %H:%i') AS data
         FROM partida p
         JOIN modo m ON m.id = p.fk_modo
-        JOIN participacao pa ON pa.fk_partida = p.id AND pa.fk_usuario = p.fk_dona
         WHERE p.fk_dona = ?
         ORDER BY p.data_hora DESC
         LIMIT 10;
@@ -112,6 +111,6 @@ module.exports = {
     vitoriasTotais,
     niveis,
     vitoriasPorModo,
-    porDia,
+    serie,
     ultimas
 };

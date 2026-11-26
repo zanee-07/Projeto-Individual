@@ -10,6 +10,13 @@ function validarSessao() {
         if (b_usuario) {
             b_usuario.innerHTML = nome;
         }
+        // esconde os itens que só a dona usa (classe somente-dona), para quem não é a dona
+        if (sessionStorage.EH_DONA != "1") {
+            var itensDona = document.querySelectorAll(".somente-dona");
+            for (var i = 0; i < itensDona.length; i++) {
+                itensDona[i].style.display = "none";
+            }
+        }
     } else {
         window.location = "../login.html";
     }

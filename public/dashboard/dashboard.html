@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="pt-br">
 
 <head>
@@ -9,12 +9,21 @@
     <link rel="icon" href="../assets/skin/cabeca.png" type="image/png">
     <script src="../js/sessao.js"></script>
     <style>
+        /* Cabeçalho mais baixo só nesta página */
+        .header {
+            height: 56px;
+        }
+
+        .header .logo {
+            font-size: 22px;
+        }
+
         .painel-dash {
             max-width: 1100px;
             margin: 0 auto;
-            padding: var(--e4) var(--e2) var(--e8);
+            padding: var(--e1) var(--e2) 0;
             display: grid;
-            gap: var(--e4);
+            gap: 12px;
         }
 
         .painel-dash h1 {
@@ -34,6 +43,7 @@
             gap: var(--e2);
             align-items: center;
             font-size: 15px;
+            margin-top: -8px; /* aproxima os filtros do texto de cima */
         }
 
         .filtros select {
@@ -47,9 +57,14 @@
             margin: 0;
         }
 
+        /* Status de atualização na mesma linha dos filtros, logo depois do modo (economiza altura) */
+        .filtros .status {
+            margin-left: var(--e2);
+        }
+
         .kpis-dash {
             display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: var(--e2);
         }
 
@@ -57,7 +72,7 @@
             background-color: var(--painel);
             border: 2px solid #000;
             border-bottom: 4px solid var(--linha);
-            padding: var(--e3);
+            padding: 10px var(--e2);
             display: grid;
             gap: var(--e1);
             align-content: start;
@@ -75,24 +90,24 @@
 
         .kpi-rotulo {
             font-family: var(--fonte-mini);
-            font-size: 12px;
+            font-size: 13px;
             text-transform: uppercase;
             color: var(--tinta-suave);
         }
 
         .kpi-numero {
             font-family: var(--fonte-bloco);
-            font-size: 40px;
+            font-size: 28px;
             line-height: 1.1;
         }
 
         .kpi-detalhe {
-            font-size: 14px;
+            font-size: 16px;
             color: var(--tinta-suave);
         }
 
         .kpi-referencia {
-            font-size: 14px;
+            font-size: 16px;
             border-top: 1px dashed var(--linha);
             padding-top: var(--e1);
             margin-top: var(--e1);
@@ -113,105 +128,31 @@
             font-weight: 700;
         }
 
+        /* Dois gráficos lado a lado */
         .graficos-dash {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: var(--e4);
-        }
-
-        .barra-linha {
-            display: grid;
-            grid-template-columns: 90px 1fr 70px;
-            gap: var(--e1);
-            align-items: center;
-            font-size: 15px;
-        }
-
-        .barra-trilho {
-            background-color: #1e1e1e;
-            height: 18px;
-        }
-
-        .barra-preenchida {
-            height: 100%;
-            background-color: var(--verde);
-        }
-
-        .barra-linha span:last-child {
-            text-align: right;
-            font-variant-numeric: tabular-nums;
-        }
-
-        .dias {
-            position: relative;
-            height: 200px;
-            display: grid;
-            grid-auto-flow: column;
-            grid-auto-columns: 1fr;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: var(--e2);
-            align-items: end;
-            border-bottom: 2px solid var(--linha);
         }
 
-        .dia {
-            display: grid;
-            gap: var(--e1);
-            justify-items: center;
-            align-content: end;
+
+
+
+
+
+
+
+
+
+
+        /* Área onde o Chart.js desenha cada gráfico (o canvas ocupa toda a área) */
+        .grafico-area {
+            position: relative;
+            height: 170px;
         }
 
-        .dia-barra {
-            width: 100%;
-            background-color: var(--verde);
-        }
 
-        .dia-valor {
-            font-size: 14px;
-            font-variant-numeric: tabular-nums;
-        }
 
-        .dia-nome {
-            font-size: 13px;
-            color: var(--tinta-suave);
-        }
-
-        .meta-linha {
-            position: absolute;
-            left: 0;
-            right: 0;
-            bottom: 120px;
-            border-top: 2px dashed #e0b341;
-        }
-
-        .meta-rotulo {
-            position: absolute;
-            right: 0;
-            bottom: 124px;
-            font-size: 13px;
-            color: #e0b341;
-        }
-
-        .sequencia {
-            display: flex;
-            gap: var(--e1);
-            list-style: none;
-            padding: 0;
-            margin: 0;
-        }
-
-        .sequencia li {
-            flex: 1;
-            height: 40px;
-            border: 2px solid #000;
-        }
-
-        .sequencia .v {
-            background-color: var(--vitoria);
-        }
-
-        .sequencia .d {
-            background-color: var(--derrota);
-        }
 
         .vazio {
             text-align: center;
@@ -234,9 +175,6 @@
                 grid-template-columns: 1fr;
             }
 
-            .barra-linha {
-                grid-template-columns: 70px 1fr 50px;
-            }
         }
     </style>
 </head>
@@ -247,7 +185,7 @@
             <a class="logo" href="../index.html">PvP Tracker</a>
             <ul class="navbar">
                 <li><a class="ativo" href="dashboard.html">Dashboard</a></li>
-                <li><a href="registrar-partida.html">Registrar partida</a></li>
+                <li class="somente-dona"><a href="registrar-partida.html">Registrar partida</a></li>
                 <li><a href="#" onclick="limparSessao()">Sair</a></li>
             </ul>
         </div>
@@ -256,8 +194,8 @@
     <main class="painel-dash">
 
         <section>
-            <h1>Em que modo você mais vence, e quanto falta para o próximo nível?</h1>
-            <p class="intencao">Mostra onde está o seu melhor desempenho e quanto falta para subir de nível.</p>
+            <h1>Em que modo a Zanee mais vence, e quanto falta para o próximo nível?</h1>
+            <p class="intencao">Mostra onde está o meu melhor desempenho e quanto falta para subir de nível.</p>
         </section>
 
         <section class="filtros" aria-label="Filtros">
@@ -278,20 +216,19 @@
                     <option value="4">SMP</option>
                 </select>
             </label>
+            <p class="status" id="status_atualizacao" role="status">Carregando dados...</p>
         </section>
-
-        <p class="status" id="status_atualizacao" role="status">Carregando dados...</p>
 
         <section class="kpis-dash" aria-label="Indicadores principais">
             <div class="caixa">
-                <span class="kpi-rotulo">Taxa de vitória</span>
+                <span class="kpi-rotulo">Taxa de vitória no período</span>
                 <span class="kpi-numero" id="kpi_taxa">—</span>
                 <span class="kpi-detalhe" id="kpi_taxa_detalhe"></span>
                 <span class="kpi-referencia" id="kpi_taxa_ref"></span>
             </div>
 
             <div class="caixa">
-                <span class="kpi-rotulo">K/D</span>
+                <span class="kpi-rotulo">K/D no período</span>
                 <span class="kpi-numero" id="kpi_kd">—</span>
                 <span class="kpi-detalhe" id="kpi_kd_detalhe"></span>
                 <span class="kpi-referencia" id="kpi_kd_ref"></span>
@@ -304,54 +241,148 @@
                 <span class="kpi-referencia" id="kpi_nivel_ref"></span>
             </div>
 
-            <div class="caixa">
-                <span class="kpi-rotulo">Partidas no período</span>
-                <span class="kpi-numero" id="kpi_partidas">—</span>
-                <span class="kpi-detalhe" id="kpi_partidas_detalhe"></span>
-                <span class="kpi-referencia" id="kpi_partidas_ref"></span>
-            </div>
         </section>
 
         <section class="graficos-dash" aria-label="Gráficos">
             <div class="caixa">
-                <h2>Vitórias por modo</h2>
-                <small>Quantidade de vitórias no período selecionado. Do maior para o menor.</small>
-                <div id="grafico_modos"></div>
+                <h2 id="titulo_modos">Vitórias por modo</h2>
+                <small id="legenda_modos">Vitórias em cada modo no período. Quanto mais para fora, mais vitórias.</small>
+                <div class="grafico-area" id="area_modos" style="height: 210px;"><canvas id="canvas_modos" role="img" aria-label="Vitórias por modo"></canvas></div>
+                <div class="grafico-area" id="area_periodo" style="height: 210px; display: none;"><canvas id="canvas_periodo" role="img" aria-label="Vitórias e derrotas por período"></canvas></div>
             </div>
+
+
 
             <div class="caixa">
-                <h2>Taxa de vitória por dia</h2>
-                <small>% de vitórias por dia, nos últimos dias com partida. A linha tracejada é a meta de 60%.</small>
-                <div class="dias" id="grafico_dias" role="img" aria-label="Taxa de vitória por dia"></div>
+                <h2>K/D geral por período</h2>
+                <small>Abates ÷ mortes. A linha em 1,0 é o empate.</small>
+                <div class="grafico-area" style="height: 180px;"><canvas id="canvas_kd" role="img" aria-label="K/D por período"></canvas></div>
             </div>
         </section>
-
-        <section class="caixa" aria-label="Últimas partidas">
-            <h2>Últimas 10 partidas</h2>
-            <small>Da mais antiga (esquerda) para a mais recente (direita). Verde: vitória. Vermelho: derrota.</small>
-            <ol class="sequencia" id="sequencia_partidas"></ol>
-            <div id="lista_partidas"></div>
-        </section>
-
         <p class="status" id="feedback_dashboard"></p>
 
     </main>
 
-    <footer class="footer">
-        <div class="container">
-            <a class="logo" href="../index.html">PvP Tracker</a>
-        </div>
-    </footer>
-
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
     <script>
-        var META_VITORIA = 60;          // % de referência (âncora) para a taxa de vitória
+        var META_VITORIA = 60;             // % de referência (linha tracejada) na taxa de vitória
         var INTERVALO_ATUALIZACAO = 10000; // atualiza a cada 10 segundos (tempo real)
-        // Guarda o timer da próxima atualização automática (para poder cancelar e reagendar).
-        var temporizador = null;
+        var temporizador = null;           // guarda o timer da próxima atualização
 
-        // Busca os dados no banco pela rota /dashboard-dados e desenha a tela
+        // Cores vêm das variáveis do pvp.css, para o gráfico seguir o tema do site
+        var estilo = getComputedStyle(document.documentElement);
+        var COR_VERDE = estilo.getPropertyValue("--verde").trim();
+        var COR_AMARELO = "#e0b341";
+        var COR_TEXTO = "#cfcfcf";
+        var COR_GRADE = "#3a3a3a";
+        var COR_DERROTA_LINHA = estilo.getPropertyValue("--derrota").trim();
+
+        Chart.defaults.color = COR_TEXTO;
+        Chart.defaults.font.family = "'Noto Sans', sans-serif";
+        Chart.defaults.font.size = 12;
+
+        // Gráfico 1: vitórias por modo, em radar. Os 4 modos ficam sempre na tela (modo sem vitória fica em 0).
+        var NOMES_MODOS = ["Swords", "Axe", "UHC", "SMP"];
+        var graficoModos = new Chart(canvas_modos, {
+            type: "radar",
+            data: {
+                labels: NOMES_MODOS,
+                datasets: [{
+                    label: "Vitórias",
+                    data: [0, 0, 0, 0],
+                    borderColor: COR_VERDE,
+                    backgroundColor: "rgba(61, 139, 43, 0.35)",
+                    pointBackgroundColor: COR_VERDE,
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                maintainAspectRatio: false,
+                animation: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    r: {
+                        beginAtZero: true,
+                        ticks: { precision: 0, backdropColor: "transparent" },
+                        grid: { color: COR_GRADE },
+                        angleLines: { color: COR_GRADE },
+                        pointLabels: { color: COR_TEXTO, font: { size: 13 } }
+                    }
+                }
+            }
+        });
+
+        // Vitórias e derrotas por período, em colunas empilhadas (uma coluna por período, sem espaço vazio). Aparece no lugar do radar quando um modo é escolhido.
+        var graficoPeriodo = new Chart(canvas_periodo, {
+            type: "bar",
+            data: {
+                labels: [],
+                datasets: [
+                    { label: "Vitórias", data: [], backgroundColor: COR_VERDE, borderColor: "#000", borderWidth: 1, barPercentage: 0.6, categoryPercentage: 0.7 },
+                    { label: "Derrotas", data: [], backgroundColor: COR_DERROTA_LINHA, borderColor: "#000", borderWidth: 1, barPercentage: 0.6, categoryPercentage: 0.7 }
+                ]
+            },
+            options: {
+                maintainAspectRatio: false,
+                animation: false,
+                interaction: { mode: "index", intersect: false },
+                plugins: { legend: { display: true, position: "top", labels: { boxWidth: 12 } } },
+                scales: {
+                    y: { stacked: true, beginAtZero: true, ticks: { precision: 0 }, grid: { color: COR_GRADE } },
+                    x: { stacked: true, grid: { display: false }, ticks: { maxRotation: 0, minRotation: 0, autoSkip: true, maxTicksLimit: 7, font: { size: 10 } } }
+                }
+            }
+        });
+        // Plugin: linha de referência do K/D em 1,0 (empate entre abates e mortes), de borda a borda
+        var linhaReferenciaKD = {
+            id: "linhaReferenciaKD",
+            afterDatasetsDraw: function (grafico) {
+                var ctx = grafico.ctx;
+                var area = grafico.chartArea;
+                var y = grafico.scales.y.getPixelForValue(1);
+                ctx.save();
+                ctx.strokeStyle = COR_AMARELO;
+                ctx.lineWidth = 2;
+                ctx.setLineDash([6, 4]);
+                ctx.beginPath();
+                ctx.moveTo(area.left, y);
+                ctx.lineTo(area.right, y);
+                ctx.stroke();
+                ctx.restore();
+            }
+        };
+
+        // Gráfico 3: K/D por período, em linhas
+        var graficoKD = new Chart(canvas_kd, {
+            type: "line",
+            data: {
+                labels: [],
+                datasets: [
+                    { label: "K/D", data: [], borderColor: COR_VERDE, backgroundColor: COR_VERDE, pointBackgroundColor: COR_VERDE, borderWidth: 2, tension: 0 }
+                ]
+            },
+            options: {
+                maintainAspectRatio: false,
+                animation: false,
+                interaction: { mode: "index", intersect: false },
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            label: function (c) { return "K/D: " + String(c.parsed.y).replace(".", ","); },
+                            footer: function () { return "Referência: K/D 1,0 (empate)"; }
+                        }
+                    }
+                },
+                scales: {
+                    y: { beginAtZero: true, ticks: { callback: function (v) { return String(v).replace(".", ","); } }, grid: { color: COR_GRADE } },
+                    x: { grid: { display: false }, ticks: { maxRotation: 0, minRotation: 0, autoSkip: true, maxTicksLimit: 7, font: { size: 10 } } }
+                }
+            },
+            plugins: [linhaReferenciaKD]
+        });
+        // Busca os dados no banco pela rota /dashboard-dados e atualiza a tela
         function carregarDashboard() {
-
             var dias = select_periodo.value;
             var modo = select_modo_filtro.value;
 
@@ -382,7 +413,7 @@
                 });
         }
 
-        // Preenche a tela com o JSON recebido: KPIs, nível, gráfico de modos, taxa por dia e últimas partidas.
+        // Preenche a tela com o JSON recebido: KPIs, nível e gráficos.
         function desenharDashboard(d) {
             var k = d.kpis;
 
@@ -390,8 +421,6 @@
             if (k.partidas == 0) {
                 kpi_taxa.textContent = "—";
                 kpi_kd.textContent = "—";
-                kpi_partidas.textContent = "0";
-                kpi_partidas_detalhe.textContent = "Nenhuma partida no período selecionado.";
                 kpi_taxa_detalhe.textContent = "";
                 kpi_kd_detalhe.textContent = "";
                 kpi_taxa_ref.textContent = "";
@@ -407,9 +436,6 @@
                 kpi_kd_detalhe.textContent = k.abates + " abates por " + k.mortes + " mortes";
                 kpi_kd_ref.textContent = k.kd >= 1 ? "Mais abates que mortes" : "Mais mortes que abates";
 
-                kpi_partidas.textContent = String(k.partidas);
-                kpi_partidas_detalhe.textContent = k.vitorias + " vitórias e " + k.derrotas + " derrotas";
-                kpi_partidas_ref.textContent = "";
             }
 
             // Nível: mostra o atual e quanto falta para o próximo
@@ -420,51 +446,32 @@
                 : "Nível máximo alcançado";
 
             // Gráfico de modos
-            grafico_modos.innerHTML = "";
-            if (d.modos.length == 0) {
-                grafico_modos.innerHTML = '<p class="vazio">Sem vitórias no período.</p>';
-            }
-            var maior = d.modos.length > 0 ? d.modos[0].vitorias : 1;
-            d.modos.forEach(function (m) {
-                var linha = document.createElement("div");
-                linha.className = "barra-linha";
-                linha.innerHTML =
-                    "<span>" + m.modo + "</span>" +
-                    '<div class="barra-trilho"><div class="barra-preenchida" style="width: ' + (m.vitorias * 100 / maior) + '%"></div></div>' +
-                    "<span>" + m.vitorias + "</span>";
-                grafico_modos.appendChild(linha);
+            graficoModos.data.datasets[0].data = NOMES_MODOS.map(function (nome) {
+                var modo = d.modos.find(function (m) { return m.modo == nome; });
+                return modo ? modo.vitorias : 0;
             });
+            graficoModos.update();
 
-            // Gráfico de taxa por dia, com a meta como âncora
-            grafico_dias.innerHTML = '<div class="meta-linha"></div><span class="meta-rotulo">Meta ' + META_VITORIA + '%</span>';
-            if (d.dias.length == 0) {
-                grafico_dias.innerHTML += '<p class="vazio">Sem partidas no período.</p>';
+            // Modo escolhido: mostra vitórias e derrotas por período no lugar do radar
+            var modoEscolhido = d.periodo.modo;
+            area_modos.style.display = modoEscolhido == 0 ? "block" : "none";
+            area_periodo.style.display = modoEscolhido == 0 ? "none" : "block";
+            titulo_modos.textContent = modoEscolhido == 0 ? "Vitórias por modo" : "Vitórias e derrotas por período";
+            legenda_modos.textContent = modoEscolhido == 0
+                ? "Vitórias em cada modo no período. Quanto mais para fora, mais vitórias."
+                : "Verde: vitórias. Vermelho: derrotas, no modo escolhido. Acima de 60 dias, cada coluna é um mês.";
+            if (modoEscolhido != 0) {
+                graficoPeriodo.data.labels = d.serie.map(function (p) { return p.rotulo; });
+                graficoPeriodo.data.datasets[0].data = d.serie.map(function (p) { return p.vitorias; });
+                graficoPeriodo.data.datasets[1].data = d.serie.map(function (p) { return p.derrotas; });
+                graficoPeriodo.update();
             }
-            d.dias.forEach(function (dia) {
-                var coluna = document.createElement("div");
-                coluna.className = "dia";
-                var altura = dia.taxa == null ? 0 : dia.taxa;
-                coluna.innerHTML =
-                    '<span class="dia-valor">' + (dia.taxa == null ? "—" : dia.taxa + "%") + "</span>" +
-                    '<div class="dia-barra" style="height: ' + (altura * 2) + 'px"></div>' +
-                    '<span class="dia-nome">' + dia.dia + "</span>";
-                grafico_dias.appendChild(coluna);
-            });
 
-            // Últimas partidas
-            sequencia_partidas.innerHTML = "";
-            lista_partidas.innerHTML = "";
-            d.ultimas.forEach(function (u) {
-                var bloco = document.createElement("li");
-                bloco.className = u.resultado == "vitoria" ? "v" : "d";
-                bloco.title = u.modo + ": " + (u.resultado == "vitoria" ? "vitória" : "derrota");
-                sequencia_partidas.appendChild(bloco);
-            });
-            if (d.ultimas.length == 0) {
-                lista_partidas.innerHTML = '<p class="vazio">Nenhuma partida registrada ainda.</p>';
-            }
-        }
+            // K/D por período (linha)
+            var rotulos = d.serie.map(function (p) { return p.rotulo; });
+            graficoKD.data.labels = rotulos;
+            graficoKD.data.datasets[0].data = d.serie.map(function (p) { return p.kd; });
+            graficoKD.update();        }
     </script>
 </body>
-
 </html>

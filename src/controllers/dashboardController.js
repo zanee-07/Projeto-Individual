@@ -58,13 +58,16 @@ function buscar(req, res) {
         return;
     }
 
+    // Período longo (mais de 60 dias ou todo o histórico) mostra um ponto por mês; senão, um ponto por dia
+    var porMes = Number(dias) == 0 || Number(dias) > 60;
+
     Promise.all([
         dashboardModel.resumo(idUsuario, dias, modo),
         dashboardModel.abatesMortes(idUsuario, dias, modo),
         dashboardModel.vitoriasTotais(idUsuario),
         dashboardModel.niveis(),
         dashboardModel.vitoriasPorModo(idUsuario, dias),
-        dashboardModel.porDia(idUsuario, modo),
+        dashboardModel.serie(idUsuario, dias, modo, porMes),
         dashboardModel.ultimas(idUsuario)
     ]).then(function (resultados) {
         var resumo = resultados[0][0];
@@ -72,7 +75,7 @@ function buscar(req, res) {
         var total = resultados[2][0];
         var niveis = resultados[3];
         var modos = resultados[4];
-        var dias7 = resultados[5];
+        var pontos = resultados[5];
         var ultimas = resultados[6];
 
         var partidas = Number(resumo.partidas);
@@ -96,13 +99,16 @@ function buscar(req, res) {
             modos: modos.map(function (m) {
                 return { modo: m.modo, vitorias: Number(m.vitorias) };
             }),
-            // o banco devolve do mais recente para o mais antigo; a tela mostra do antigo para o novo
-            dias: dias7.reverse().map(function (d) {
+            // vitórias e derrotas em cada dia ou mês do período, do mais antigo para o mais novo
+            // K/D de cada período: abates / mortes (se não houver morte, o K/D é o número de abates)
+            serie: pontos.map(function (p) {
+                var abates = Number(p.abates) || 0;
+                var mortes = Number(p.mortes) || 0;
                 return {
-                    dia: d.dia,
-                    partidas: Number(d.partidas),
-                    vitorias: Number(d.vitorias) || 0,
-                    taxa: porcentagem(Number(d.vitorias) || 0, Number(d.partidas))
+                    rotulo: p.rotulo,
+                    vitorias: Number(p.vitorias) || 0,
+                    derrotas: Number(p.derrotas) || 0,
+                    kd: mortes == 0 ? abates : Number((abates / mortes).toFixed(2))
                 };
             }),
             ultimas: ultimas.reverse().map(function (u) {
