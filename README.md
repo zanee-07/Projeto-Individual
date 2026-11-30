@@ -82,59 +82,6 @@ Os abates e as mortes ficam em `partida`, porque são só da dona.
 
 ---
 
-## Como rodar
-
-### Pré-requisitos
-
-- Node.js (versão LTS)
-- MySQL 8
-- Git
-
-### Passos
-
-1. Clone o repositório:
-
-   ```
-   git clone https://github.com/zanee-07/Projeto-Individual.git
-   cd Projeto-Individual
-   ```
-
-2. Instale as dependências:
-
-   ```
-   npm install
-   ```
-
-3. Crie o arquivo `.env` (ou `.env.dev`) na raiz do projeto, com as variáveis abaixo. Não envie esse arquivo ao GitHub.
-
-   ```
-   AMBIENTE_PROCESSO=desenvolvimento
-   APP_HOST=localhost
-   APP_PORT=3333
-   DB_HOST=localhost
-   DB_PORT=3306
-   DB_DATABASE=pvptracker
-   DB_USER=seu_usuario
-   DB_PASSWORD="sua_senha"
-   DONA_ID=1
-   ```
-
-   - `AMBIENTE_PROCESSO` aceita `desenvolvimento` ou `producao`.
-   - `DONA_ID` é o id do usuário que é a dona (padrão: 1).
-   - Se a senha tiver caracteres especiais, coloque-a entre aspas.
-
-4. Crie o banco e os dados de teste (veja a seção acima).
-
-5. Inicie o servidor:
-
-   ```
-   npm start
-   ```
-
-6. Abra o endereço mostrado no terminal (por exemplo, `http://localhost:3333`).
-
----
-
 ## Rotas da API
 
 | Método | Rota | Função |
@@ -145,15 +92,6 @@ Os abates e as mortes ficam em `partida`, porque são só da dona.
 | GET | `/dashboard-dados?dias=30&modo=0` | devolve os indicadores do período e do modo |
 
 `dias` aceita 7, 30, 365 ou 0 (todo o histórico). `modo` aceita 0 (todos), 1 (Swords), 2 (Axe), 3 (UHC) ou 4 (SMP).
-
----
-
-## Observações
-
-- **Senhas:** hoje as senhas são gravadas em texto puro no banco. Isso é uma limitação conhecida, e o próximo passo é guardar apenas o hash.
-- **CPF:** é um dado pessoal sensível. Em um projeto real, ele deveria ser criptografado ou nem ser coletado.
-- **Dados de teste:** os e-mails e senhas dos arquivos de teste são fictícios. Não use essas senhas em outros serviços.
-- **Dashboard:** qualquer pessoa logada vê os dados da dona. Não há uma tela pública.
 
 ---
 
