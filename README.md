@@ -50,12 +50,6 @@ O banco tem 7 tabelas:
 
 Os abates e as mortes ficam em `partida`, porque são só da dona.
 
-### Como criar o banco
-
-1. No MySQL, rode `src/database/script-tabelas-v2.sql`. Ele cria o banco `pvptracker` e as tabelas, e insere os modos e os níveis.
-2. Para ter dados de teste, rode `src/database/dados-teste-e-consultas.sql` (cria usuários, partidas 1 a 12 e participações) e depois `src/database/inserts-partidas-variadas.sql` (partidas 13 a 60).
-3. Se você já tinha o banco criado com a versão anterior (com abates e mortes em `participacao`), rode `src/database/migracao-abates-mortes-em-partida.sql` uma única vez, depois de fazer um backup.
-
 ---
 
 ## Rotas da API
