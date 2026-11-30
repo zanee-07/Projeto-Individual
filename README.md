@@ -1,5 +1,7 @@
 # PvP Tracker
 
+![Página inicial do PvP Tracker](public/assets/midia/fundo-hero.gif)
+
 Site pessoal para acompanhar partidas de PvP no Minecraft. A dona registra cada partida (modo, resultado, abates e mortes) e o site mostra os indicadores: taxa de vitória, K/D, nível atual e a evolução ao longo do tempo.
 
 Projeto individual da disciplina de Tecnologia da Informação (TI), com apoio de Pesquisa e Inovação, da turma 1ADSA.
@@ -29,32 +31,6 @@ Os períodos disponíveis são 7 dias, 30 dias, último ano e todo o histórico.
 - **Banco de dados:** MySQL 8.
 
 ---
-
-## Estrutura do projeto
-
-```
-app.js                    servidor Express (lê o .env e monta as rotas)
-src/
-  routes/                 rotas (index, usuarios, partidas, dashboard)
-  controllers/            validações e regras de cada rota
-  models/                 consultas SQL (sempre com ? para os valores)
-  database/
-    config.js             conexão com o MySQL
-    script-tabelas-v2.sql estrutura do banco (7 tabelas)
-    dados-teste-e-consultas.sql  dados de teste e consultas de conferência
-    inserts-partidas-variadas.sql  partidas extras de teste (ids 13 a 60)
-    migracao-abates-mortes-em-partida.sql  migração para bancos criados antes
-public/
-  index.html              página inicial
-  login.html, cadastro.html
-  dashboard/
-    dashboard.html        dashboard da dona
-    registrar-partida.html  registro de partida (dona)
-  treino-wtap-basico.html página de treino
-  css/pvp.css             estilo do site
-  js/sessao.js            controle de sessão no navegador
-  assets/                 imagens, GIFs, ícones, vídeos e modos
-```
 
 ---
 
