@@ -1,7 +1,4 @@
--- Inserts de teste: 48 partidas novas (ids 13 a 60) da dona (fk_dona = 1)
--- Rode DEPOIS de dados-teste-e-consultas.sql (que cria as partidas 1 a 12).
--- Modos: 1 Swords, 2 Axe, 3 UHC, 4 SMP. Outubro/2026 (24 partidas) e novembro/2026 (24 partidas).
--- Abates e mortes ficam na própria partida (são só da dona).
+
 
 INSERT INTO partida (id, fk_dona, fk_modo, data_hora, resultado, abates, mortes) VALUES
     (13, 1, 4, '2026-10-01 18:17:00', 'derrota', 9, 1),
@@ -53,7 +50,6 @@ INSERT INTO partida (id, fk_dona, fk_modo, data_hora, resultado, abates, mortes)
     (59, 1, 4, '2026-11-23 18:25:00', 'vitoria', 1, 1),
     (60, 1, 3, '2026-11-24 18:04:00', 'vitoria', 5, 6);
 
--- A dona entra em todas as partidas como aliado
 INSERT INTO participacao (fk_usuario, fk_partida, lado) VALUES
     (1, 13, 'aliado'),
     (1, 14, 'aliado'),

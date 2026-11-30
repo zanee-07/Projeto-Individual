@@ -13,7 +13,6 @@ var path = require("path");
 var PORTA_APP = process.env.APP_PORT;
 var HOST_APP = process.env.APP_HOST;
 
-// Cria a aplicação Express (o servidor web).
 var app = express();
 
 var indexRouter = require("./src/routes/index");
@@ -21,23 +20,21 @@ var usuarioRouter = require("./src/routes/usuarios");
 var partidaRouter = require("./src/routes/partidas");
 var dashboardRouter = require("./src/routes/dashboard");
 
-// Permite ler o corpo das requisições em JSON (usado pelos formulários via fetch).
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
-// Entrega os arquivos da pasta public (HTML, CSS, JS e imagens) direto para o navegador.
+
 app.use(express.static(path.join(__dirname, "public")));
 
 app.use(cors());
 
 app.use("/", indexRouter);
-// Rotas de cadastro e login.
+
 app.use("/usuarios", usuarioRouter);
-// Rota para registrar partidas.
+
 app.use("/partidas", partidaRouter);
-// Rota que devolve os dados da dashboard (KPIs, gráficos e últimas partidas).
+
 app.use("/dashboard-dados", dashboardRouter);
 
-// Sobe o servidor na porta definida no .env.
 app.listen(PORTA_APP, function () {
     console.log(`
     ##   ##  ######   #####             ####       ##     ######     ##              ##  ##    ####    ######  

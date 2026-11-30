@@ -14,15 +14,6 @@
     <link rel="icon" href="./assets/skin/cabeca.png" type="image/png">
 </head>
 
-<!--
-    COMO COLOCAR SUAS MÍDIAS
-    1. Salve seus arquivos em public/assets/midia/ (ex.: clutch.mp4, vitoria.gif, print1.png).
-    2. Procure os comentários "TROQUE" abaixo.
-    3. Substitua o <div class="midia midia-vazia">...</div> por um destes:
-         vídeo: <div class="midia"><video src="assets/midia/clutch.mp4" controls muted loop></video></div>
-         gif ou imagem: <div class="midia"><img src="assets/midia/vitoria.gif" alt="Descreva a cena"></div>
--->
-
 <body>
     <header class="header">
         <div class="container">
@@ -44,9 +35,6 @@
     </div>
 
     <main>
-        <!-- HERO: quem é, o que faz e para quem, com o próximo passo logo abaixo.
-             TROQUE (opcional): para usar um vídeo seu de fundo, coloque logo abaixo:
-             <video class="hero-video" src="assets/midia/fundo.mp4" autoplay muted loop playsinline></video> -->
         <section class="hero">
             <img class="hero-video" src="assets/midia/fundo-hero.gif" alt="" aria-hidden="true">
             <div class="hero-conteudo">
@@ -64,11 +52,9 @@
             </div>
         </section>
 
-        <!-- SOBRE: quem é a pessoa por trás do site (confiança antes do contato) -->
         <section class="secao destaque" id="sobre">
             <div class="container destaque-grid">
                 <div class="midia-moldura">
-                    <!-- TROQUE: uma foto sua, um print de partida ou um gif (16:9) -->
                     <div class="midia">
                         <img src="assets/midia/sobre.gif" alt="Gif de partida da Zanee">
                     </div>
@@ -85,7 +71,6 @@
             </div>
         </section>
 
-        <!-- MODOS: os quatro modos em que eu jogo (o que o site oferece, fácil de achar) -->
         <section class="secao secao-preta" id="modos">
             <div class="container">
                 <h2 class="secao-titulo">Os modos que eu jogo</h2>
@@ -121,7 +106,6 @@
             </div>
         </section>
 
-        <!-- CLIPES POR MODO: clique no modo e o vídeo ao lado muda (só CSS) -->
         <section class="secao" id="clipes">
             <div class="container">
                 <h2 class="secao-titulo">Clipes guardados</h2>
@@ -129,50 +113,41 @@
 
                 <div class="clipes">
                     <ul class="clipes-lista">
+                        <li><a href="#clipe-smp"><img class="modo-icone" src="assets/modos/smp.png" alt="" aria-hidden="true">SMP</a></li>
                         <li><a href="#clipe-swords"><img class="modo-icone" src="assets/modos/swords.png" alt="" aria-hidden="true">Swords</a></li>
                         <li><a href="#clipe-axe"><img class="modo-icone" src="assets/modos/axe.png" alt="" aria-hidden="true">Axe</a></li>
                         <li><a href="#clipe-uhc"><img class="modo-icone" src="assets/modos/uhc.png" alt="" aria-hidden="true">UHC</a></li>
-                        <li><a href="#clipe-smp"><img class="modo-icone" src="assets/modos/smp.png" alt="" aria-hidden="true">SMP</a></li>
                     </ul>
                     <div class="clipes-tela">
-                        <div class="clipe" id="clipe-swords">
-                            <!-- TROQUE: clipe de Swords -->
+                        <div class="clipe" id="clipe-smp">
                             <div class="midia midia-vazia">
-                                <b>Clipe de Swords</b>
-                                <code>assets/midia/swords.mp4</code>
+                                <b>Aqui ficarão os clipes de SMP</b>
+                            </div>
+                            <h3>SMP</h3>
+                        </div>
+                        <div class="clipe" id="clipe-swords">
+                            <div class="midia midia-vazia">
+                                <b>Aqui ficarão os clipes de Swords</b>
                             </div>
                             <h3>Swords</h3>
                         </div>
                         <div class="clipe" id="clipe-axe">
-                            <!-- TROQUE: clipe de Axe -->
                             <div class="midia midia-vazia">
-                                <b>Clipe de Axe</b>
-                                <code>assets/midia/axe.mp4</code>
+                                <b>Aqui ficarão os clipes de Axe</b>
                             </div>
                             <h3>Axe</h3>
                         </div>
                         <div class="clipe" id="clipe-uhc">
-                            <!-- TROQUE: clipe de UHC -->
                             <div class="midia midia-vazia">
-                                <b>Clipe de UHC</b>
-                                <code>assets/midia/uhc.mp4</code>
+                                <b>Aqui ficarão os clipes de UHC</b>
                             </div>
                             <h3>UHC</h3>
-                        </div>
-                        <div class="clipe" id="clipe-smp">
-                            <!-- TROQUE: clipe de SMP -->
-                            <div class="midia midia-vazia">
-                                <b>Clipe de SMP</b>
-                                <code>assets/midia/smp.mp4</code>
-                            </div>
-                            <h3>SMP</h3>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- NÍVEIS: 5 níveis, cada um com um minério (imagens em assets/minerios) -->
         <section class="secao secao-niveis" id="niveis">
             <div class="particulas" aria-hidden="true"></div>
             <div class="container">
@@ -195,44 +170,46 @@
                     </div>
                 </div>
 
-                <!-- os 5 níveis: passe o mouse para ver a animação de cada minério.
-                     --i é a ordem de entrada (cada card aparece um pouco depois do anterior) -->
                 <ol class="niveis">
                     <li class="nivel-card n-carvao" style="--i: 0">
                         <div class="nivel-bloco"><span class="minerio minerio-carvao"></span></div>
                         <span class="nivel-num">Nível 1</span>
                         <b>Carvão</b>
                         <em>Toda jornada começa aqui.</em>
+                        <span class="nivel-vitorias">0 vitórias</span>
                     </li>
                     <li class="nivel-card n-ferro" style="--i: 1">
                         <div class="nivel-bloco"><span class="minerio minerio-ferro"></span></div>
                         <span class="nivel-num">Nível 2</span>
                         <b>Ferro</b>
                         <em>Firme e confiável.</em>
+                        <span class="nivel-vitorias">10 vitórias</span>
                     </li>
                     <li class="nivel-card n-ouro" style="--i: 2">
                         <div class="nivel-bloco"><span class="minerio minerio-ouro"></span></div>
                         <span class="nivel-num">Nível 3</span>
                         <b>Ouro</b>
                         <em>Brilha para quem insiste.</em>
+                        <span class="nivel-vitorias">25 vitórias</span>
                     </li>
                     <li class="nivel-card n-diamante" style="--i: 3">
                         <div class="nivel-bloco"><span class="minerio minerio-diamante"></span></div>
                         <span class="nivel-num">Nível 4</span>
                         <b>Diamante</b>
                         <em>Poucos chegam tão fundo.</em>
+                        <span class="nivel-vitorias">50 vitórias</span>
                     </li>
                     <li class="nivel-card n-netherite" style="--i: 4">
                         <div class="nivel-bloco"><span class="minerio minerio-netherite"></span></div>
                         <span class="nivel-num">Nível 5</span>
                         <b>Netherite</b>
                         <em>O topo. Forjado no fogo.</em>
+                        <span class="nivel-vitorias">100 vitórias</span>
                     </li>
                 </ol>
             </div>
         </section>
 
-        <!-- COMO FUNCIONA: três passos claros até o cadastro (próximo passo visível) -->
         <section class="secao secao-preta" id="como-funciona">
             <div class="container">
                 <h2 class="secao-titulo">Como funciona</h2>
@@ -258,14 +235,12 @@
             </div>
         </section>
 
-        <!-- GALERIA: prints e gifs das partidas -->
         <section class="secao" id="galeria">
             <div class="container">
                 <h2 class="secao-titulo">Galeria</h2>
                 <p class="secao-sub">Prints e gifs das minhas partidas.</p>
 
                 <div class="galeria">
-                    <!-- TROQUE: cada card abaixo recebe uma imagem ou gif seu -->
                     <div class="card-midia">
                         <div class="midia"><img src="assets/midia/secret-wars-time.jpg" alt="Time do Secret Wars posando junto"></div>
                         <div class="card-midia-texto"><span class="etiqueta">SMP</span><p>O time do Secret Wars reunido.</p></div>
@@ -286,7 +261,6 @@
             </div>
         </section>
 
-        <!-- CHAMADA FINAL: o próximo passo, de novo, no fim da página -->
         <section class="secao secao-noite cta">
             <div class="container">
                 <h2>Comece a acompanhar o meu PvP</h2>

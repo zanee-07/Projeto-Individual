@@ -30,8 +30,7 @@
 
     <div class="borda-grama" aria-hidden="true"></div>
 
-
-    <main class="pagina-form">
+<main class="pagina-form">
         <div class="alerta_erro">
             <div class="card_erro" id="cardErro">
                 <span id="mensagem_erro"></span>
@@ -77,16 +76,12 @@
 
 <script>
 
-
-    // Lê e-mail e senha, envia para /usuarios/autenticar e, se der certo, guarda id, nome e e-mail na sessão e vai para a dashboard.
-    function entrar() {
+function entrar() {
         aguardar();
 
         var emailVar = email_input.value;
         var senhaVar = senha_input.value;
 
-        // 1) Campos vazios: um campo só com espaços conta como vazio.
-        //    Marca em vermelho cada campo vazio e mostra a mensagem do primeiro.
         var emailVazio = emailVar.replaceAll(" ", "") == "";
         var senhaVazia = senhaVar.replaceAll(" ", "") == "";
         email_input.parentElement.classList.toggle("invalido", emailVazio);
@@ -101,9 +96,6 @@
             return false;
         }
 
-        // 2) Formato do e-mail (estrutura básica): precisa de @, texto antes do @,
-        //    e um ponto depois do @ com texto de domínio depois do ponto.
-        //    A senha não é checada aqui, para não bloquear contas antigas.
         var posArroba = emailVar.indexOf("@");
         var posPonto = emailVar.lastIndexOf(".");
         var formatoEmailOk = posArroba > 0 && posPonto > posArroba + 1 && posPonto < emailVar.length - 1;
@@ -117,7 +109,6 @@
             return false;
         }
 
-        // Tudo certo: tira o destaque dos campos e segue para o servidor
         email_input.parentElement.classList.remove("invalido");
         senha_input.parentElement.classList.remove("invalido");
         setTimeout(sumirMensagem, 5000);
@@ -171,7 +162,6 @@
         return false;
     }
 
-    // Esconde a mensagem de erro do login.
     function sumirMensagem() {
         cardErro.style.display = "none"
     }

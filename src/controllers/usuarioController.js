@@ -1,7 +1,6 @@
 var usuarioModel = require("../models/usuarioModel");
 var codigoAmigoModel = require("../models/codigoAmigoModel");
 
-// Recebe e-mail e senha do login, chama o model e responde com os dados do usuário ou com o erro.
 function autenticar(req, res) {
     var email = req.body.emailServer;
     var senha = req.body.senhaServer;
@@ -45,9 +44,6 @@ function autenticar(req, res) {
 
 }
 
-// Validações do servidor (mesma regra do cadastro.html).
-// Usam só: length, includes, indexOf, endsWith, toLowerCase/toUpperCase, comparações e for com índice.
-// Retornam a mensagem de erro, ou "" quando os valores estão corretos.
 function validarCadastro(nome, email, senha, cpf) {
     if (nome.replaceAll(" ", "").length < 2) {
         return "O nome precisa ter pelo menos 2 letras.";
@@ -63,7 +59,6 @@ function validarCadastro(nome, email, senha, cpf) {
         return "O e-mail precisa terminar com .com ou .br.";
     }
     let indiceArroba = email.indexOf("@");
-    // Acha onde começa o ".com" ou o ".br" no e-mail
     let indicePonto;
     if (email.endsWith(".com")) {
       indicePonto = email.indexOf(".com");
@@ -119,7 +114,6 @@ function validarCadastro(nome, email, senha, cpf) {
     return "";
 }
 
-// Recebe os dados do cadastro: confere o código de amigo, cadastra o usuário e marca o código como usado.
 function cadastrar(req, res) {
     // Crie uma variável que vá recuperar os valores do arquivo cadastro.html
     var nome = req.body.nomeServer;
@@ -143,9 +137,6 @@ function cadastrar(req, res) {
         res.status(400).send(validarCadastro(nome, email, senha, cpf));
     } else {
 
-        // 1) confere se o código de amigo existe e ainda não foi usado
-        // 2) cadastra o usuário
-        // 3) marca o código como usado por esse usuário
         codigoAmigoModel.buscarDisponivel(codigoAmigo)
             .then(function (codigos) {
                 if (codigos.length == 0) {
@@ -167,7 +158,6 @@ function cadastrar(req, res) {
                         "\nHouve um erro ao realizar o cadastro! Erro: ",
                         erro.sqlMessage
                     );
-                    // Erro de dado repetido (CPF ou e-mail já cadastrados): mensagem em português
                     if (erro.code == "ER_DUP_ENTRY") {
                         let mensagem = "Este dado já está cadastrado.";
                         if (erro.sqlMessage.includes("cpf")) {

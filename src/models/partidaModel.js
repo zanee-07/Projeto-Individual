@@ -1,10 +1,5 @@
 var database = require("../database/config");
 
-// Registra uma partida da dona: os dados da partida e os abates/mortes dela ficam em partida.
-// A participação da dona como aliado fica em participacao (sem abates e mortes).
-// As duas inserções usam ?, para evitar SQL injection.
-// Se a participação falhar, a partida é apagada para não ficar sem participante.
-// Retorna o resultado do INSERT em partida (insertId).
 function registrarPartida(idUsuario, idModo, resultado, abates, mortes) {
     console.log("ACESSEI O PARTIDA MODEL \n \n\t\t >> function registrarPartida():", idUsuario, idModo, resultado, abates, mortes);
 

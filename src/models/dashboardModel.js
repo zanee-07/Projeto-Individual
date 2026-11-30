@@ -1,9 +1,5 @@
 var database = require("../database/config");
 
-// Todas as consultas usam ? para os valores (evita SQL injection).
-// "dias = 0" significa "todo o histórico". "modo = 0" significa "todos os modos".
-
-// Partidas, vitórias e derrotas do período (dona = usuário logado)
 function resumo(idUsuario, dias, modo) {
     var instrucao = `
         SELECT COUNT(*) AS partidas,
@@ -18,7 +14,6 @@ function resumo(idUsuario, dias, modo) {
     return database.executar(instrucao, [idUsuario, dias, dias, modo, modo]);
 }
 
-// Abates e mortes do período: ficam na própria partida (são só da dona)
 function abatesMortes(idUsuario, dias, modo) {
     var instrucao = `
         SELECT SUM(p.abates) AS abates, SUM(p.mortes) AS mortes
@@ -31,7 +26,6 @@ function abatesMortes(idUsuario, dias, modo) {
     return database.executar(instrucao, [idUsuario, dias, dias, modo, modo]);
 }
 
-// Vitórias de todo o histórico, para calcular o nível atual
 function vitoriasTotais(idUsuario) {
     var instrucao = `
         SELECT COUNT(*) AS vitorias FROM partida WHERE fk_dona = ? AND resultado = 'vitoria';
@@ -40,7 +34,6 @@ function vitoriasTotais(idUsuario) {
     return database.executar(instrucao, [idUsuario]);
 }
 
-// Níveis, do menor para o maior
 function niveis() {
     var instrucao = `
         SELECT nome, ordem, vitorias_minimas FROM nivel ORDER BY ordem;
@@ -49,7 +42,6 @@ function niveis() {
     return database.executar(instrucao);
 }
 
-// Vitórias por modo, no período (sempre mostra todos os modos)
 function vitoriasPorModo(idUsuario, dias) {
     var instrucao = `
         SELECT m.nome AS modo, COUNT(*) AS vitorias
@@ -65,8 +57,6 @@ function vitoriasPorModo(idUsuario, dias) {
     return database.executar(instrucao, [idUsuario, dias, dias]);
 }
 
-// Vitórias e derrotas ao longo do período: por dia (períodos curtos) ou por mês (períodos longos).
-// porMes = true agrupa pelo primeiro dia do mês; o rótulo é formatado por fora do GROUP BY (ONLY_FULL_GROUP_BY).
 function serie(idUsuario, dias, modo, porMes) {
     var agrupamento = porMes ? "DATE(DATE_FORMAT(p.data_hora, '%Y-%m-01'))" : "DATE(p.data_hora)";
     var rotulo = porMes ? "DATE_FORMAT(d.periodo, '%m/%Y')" : "DATE_FORMAT(d.periodo, '%d/%m')";
@@ -90,7 +80,6 @@ function serie(idUsuario, dias, modo, porMes) {
     return database.executar(instrucao, [idUsuario, dias, dias, modo, modo]);
 }
 
-// Últimas 10 partidas do usuário, da mais recente para a mais antiga
 function ultimas(idUsuario) {
     var instrucao = `
         SELECT m.nome AS modo, p.resultado, p.abates, p.mortes,

@@ -8,7 +8,6 @@ router.post("/cadastrar", function (req, res) {
     usuarioController.cadastrar(req, res);
 })
 
-// POST /usuarios/autenticar: recebe e-mail e senha do login.
 router.post("/autenticar", function (req, res) {
     usuarioController.autenticar(req, res);
 });

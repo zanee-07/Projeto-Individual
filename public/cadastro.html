@@ -29,8 +29,7 @@
 
   <div class="borda-grama" aria-hidden="true"></div>
 
-
-  <main class="pagina-form">
+<main class="pagina-form">
     <div class="alerta_erro">
       <div class="card_erro" id="cardErro">
         <span id="mensagem_erro"></span>
@@ -94,9 +93,6 @@
 
 <script>
 
-  // Validações de formato. Usam só: length, includes, indexOf, endsWith,
-  // toLowerCase/toUpperCase, comparações e for com índice (material de aula).
-  // Retornam a mensagem de erro, ou "" quando o valor está correto.
   function validarEmail(email) {
     if (email.includes(" ")) {
       return "O e-mail não pode ter espaços.";
@@ -108,7 +104,6 @@
       return "O e-mail precisa terminar com .com ou .br.";
     }
     let indiceArroba = email.indexOf("@");
-    // Acha onde começa o ".com" ou o ".br" no e-mail
     let indicePonto;
     if (email.endsWith(".com")) {
       indicePonto = email.indexOf(".com");
@@ -124,7 +119,6 @@
     return "";
   }
 
-  // Confere a força da senha: 8 ou mais caracteres, sem espaços, com maiúscula, minúscula, número e símbolo.
   function validarSenha(senha) {
     if (senha.length < 8) {
       return "A senha precisa ter pelo menos 8 caracteres.";
@@ -159,7 +153,6 @@
     return "";
   }
 
-  // Confere se o CPF tem 11 dígitos numéricos.
   function validarCpf(cpf) {
     if (cpf.length != 11) {
       return "O CPF precisa ter 11 números.";
@@ -173,7 +166,6 @@
     return "";
   }
 
-  // Roda as validações acima e devolve a primeira mensagem de erro (ou vazio, se estiver tudo certo).
   function validarCampos(nome, email, senha, confirmacaoSenha, cpf) {
     if (nome.replaceAll(" ", "").length < 2) {
       return "O nome precisa ter pelo menos 2 letras.";
@@ -192,10 +184,9 @@
     return validarCpf(cpf);
   }
 
-  // Lê os campos, valida, envia para /usuarios/cadastrar e trata a resposta (sucesso mostra mensagem e vai para o login).
   function cadastrar() {
     // aguardar();
-    cardErro.classList.remove("sucesso"); // volta ao vermelho em caso de erro
+    cardErro.classList.remove("sucesso"); 
 
     //Recupere o valor da nova input pelo nome do id
     // Agora vá para o método fetch logo abaixo
@@ -206,8 +197,6 @@
     var codigoVar = codigo_input.value;
     var cpfVar = cpf_input.value;
 
-    // Checagem de campos vazios: percorre cada campo, na ordem da tela.
-    // Um campo com só espaços conta como vazio. O primeiro vazio é destacado e a mensagem diz qual é.
     let campos = [
       { input: codigo_input, valor: codigoVar, nome: "Código de amigo" },
       { input: nome_input, valor: nomeVar, nome: "Nome" },
@@ -236,7 +225,6 @@
       return false;
     }
 
-    // Verificando o formato de nome, e-mail, senha e CPF
     let erroValidacao = validarCampos(
       nomeVar,
       emailVar,
@@ -252,7 +240,6 @@
       return false;
     }
 
-    // Enviando o valor da nova input. O servidor confere se o código de amigo existe e ainda não foi usado.
     fetch("/usuarios/cadastrar", {
       method: "POST",
       headers: {
@@ -273,7 +260,7 @@
 
         if (resposta.ok) {
           cardErro.style.display = "block";
-          cardErro.classList.add("sucesso"); // cartão verde
+          cardErro.classList.add("sucesso"); 
 
           mensagem_erro.innerHTML =
             "Cadastro realizado com sucesso! Redirecionando para tela de Login...";
@@ -285,7 +272,6 @@
           limparFormulario();
           finalizarAguardar();
         } else {
-          // mostra a mensagem que o servidor enviou (ex.: código de amigo inválido)
           resposta.text().then((texto) => {
             cardErro.style.display = "block";
             mensagem_erro.innerHTML = texto;
@@ -301,7 +287,6 @@
     return false;
   }
 
-  // Esconde o cartão de mensagem de erro.
   function sumirMensagem() {
     cardErro.style.display = "none";
   }

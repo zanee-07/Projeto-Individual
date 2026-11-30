@@ -1,4 +1,4 @@
-// Biblioteca mysql2: conecta o Node ao MySQL.
+
 var mysql = require("mysql2");
 
 // CONEXÃO DO BANCO MYSQL SERVER
@@ -10,8 +10,6 @@ var mySqlConfig = {
     port: process.env.DB_PORT
 };
 
-// "valores" é opcional: quando a instrução usa ?, os valores são enviados separados do SQL
-// (evita SQL injection). Sem valores, funciona como antes.
 function executar(instrucao, valores) {
 
     if (process.env.AMBIENTE_PROCESSO !== "producao" && process.env.AMBIENTE_PROCESSO !== "desenvolvimento") {

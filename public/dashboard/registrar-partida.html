@@ -57,8 +57,6 @@
     </footer>
 
     <script>
-        // Esconde o formulário de registro para quem não é a dona.
-        // A checagem real é feita no servidor; isto só evita mostrar um formulário que não funciona.
         function verificarDona() {
             if (sessionStorage.EH_DONA != "1") {
                 form_partida.style.display = "none";
@@ -66,7 +64,6 @@
             }
         }
 
-        // Envia a partida (modo, resultado, abates e mortes). O id do usuário vem do login (sessionStorage).
         function registrarPartida() {
             fetch("/partidas", {
                 method: "POST",

@@ -1,6 +1,5 @@
 var dashboardModel = require("../models/dashboardModel");
 
-// Confere se o texto é um número inteiro não negativo (só dígitos).
 function ehInteiroNaoNegativo(valor) {
     var texto = String(valor);
     if (texto.length == 0) {
@@ -15,7 +14,6 @@ function ehInteiroNaoNegativo(valor) {
     return true;
 }
 
-// Porcentagem inteira com toFixed (sem Math)
 function porcentagem(parte, total) {
     if (total == 0) {
         return null;
@@ -23,7 +21,6 @@ function porcentagem(parte, total) {
     return Number((parte * 100 / total).toFixed(0));
 }
 
-// Descobre o nível atual e o próximo, a partir das vitórias totais e da tabela nivel
 function calcularNivel(niveis, vitoriasTotais) {
     var atual = null;
     var proximo = null;
@@ -44,11 +41,7 @@ function calcularNivel(niveis, vitoriasTotais) {
     };
 }
 
-// GET /dashboard-dados?dias=30&modo=0
-// Dashboard única: sempre mostra os dados da dona (DONA_ID do .env; padrão 1).
-// dias: 0 = todo o histórico. modo: 0 = todos os modos (1 Swords, 2 Axe, 3 UHC, 4 SMP).
 function buscar(req, res) {
-    // A dashboard é única: o id vem do servidor (dona), nunca da URL
     var idUsuario = process.env.DONA_ID || 1;
     var dias = req.query.dias == undefined ? 30 : req.query.dias;
     var modo = req.query.modo == undefined ? 0 : req.query.modo;
@@ -58,7 +51,6 @@ function buscar(req, res) {
         return;
     }
 
-    // Período longo (mais de 60 dias ou todo o histórico) mostra um ponto por mês; senão, um ponto por dia
     var porMes = Number(dias) == 0 || Number(dias) > 60;
 
     Promise.all([
@@ -99,8 +91,6 @@ function buscar(req, res) {
             modos: modos.map(function (m) {
                 return { modo: m.modo, vitorias: Number(m.vitorias) };
             }),
-            // vitórias e derrotas em cada dia ou mês do período, do mais antigo para o mais novo
-            // K/D de cada período: abates / mortes (se não houver morte, o K/D é o número de abates)
             serie: pontos.map(function (p) {
                 var abates = Number(p.abates) || 0;
                 var mortes = Number(p.mortes) || 0;

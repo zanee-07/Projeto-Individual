@@ -1,4 +1,4 @@
-# A linha abaixo determina que o diretório node_modules não será enviado ao repositório remoto
+﻿# A linha abaixo determina que o diretório node_modules não será enviado ao repositório remoto
 node_modules
 package-lock.json
 
@@ -19,4 +19,3 @@ prints-pagina-inicial/
 
 # Cópias de segurança criadas durante o desenvolvimento
 public/backup-tema-original/
-public/dashboard/dashboard-antigo.html

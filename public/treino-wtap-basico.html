@@ -61,7 +61,6 @@
 
     <script>
 
-        // Sequência fixa de ações ("clique" = botão direito, "w" = tecla W)
         let sequencia = ["clique", "w", "clique", "clique", "w", "clique", "w", "clique", "w"];
 
         let posicao = 0;
@@ -70,7 +69,6 @@
         let sequenciaAtual = 0;
         let melhorSequencia = 0;
 
-        // Lista todos os passos usando while
         function montarLista() {
             let texto = "";
             let i = 0;
@@ -83,7 +81,6 @@
             lista_passos.innerHTML = texto;
         }
 
-        // Atualiza a ação atual e o placar
         function atualizarPlacar() {
             if (posicao < sequencia.length) {
                 acao_atual.innerHTML = sequencia[posicao];
@@ -102,7 +99,6 @@
             }
         }
 
-        // Confere a ação escolhida com a esperada
         function jogar(escolhida) {
             if (posicao >= sequencia.length) {
                 feedback.innerHTML = "Treino encerrado. Clique em Recomeçar.";
@@ -130,17 +126,14 @@
             atualizarPlacar();
         }
 
-        // Um botão para cada ação (o onclick não recebe argumentos)
         function apertarClique() {
             jogar("clique");
         }
 
-        // Botão Tecla W: chama jogar com a ação 'w'.
         function apertarW() {
             jogar("w");
         }
 
-        // Zera o treino (pontos, sequência e passo atual).
         function reiniciar() {
             posicao = 0;
             pontos = 0;

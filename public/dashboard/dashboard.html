@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-br">
 
 <head>
@@ -97,7 +97,7 @@
 
         .kpi-numero {
             font-family: var(--fonte-bloco);
-            font-size: 28px;
+            font-size: 40px;
             line-height: 1.1;
         }
 
@@ -135,26 +135,13 @@
             gap: var(--e2);
         }
 
-
-
-
-
-
-
-
-
-
-
-        /* Área onde o Chart.js desenha cada gráfico (o canvas ocupa toda a área) */
+/* Área onde o Chart.js desenha cada gráfico (o canvas ocupa toda a área) */
         .grafico-area {
             position: relative;
             height: 170px;
         }
 
-
-
-
-        .vazio {
+.vazio {
             text-align: center;
             color: var(--tinta-suave);
             padding: var(--e4) 0;
@@ -251,9 +238,7 @@
                 <div class="grafico-area" id="area_periodo" style="height: 210px; display: none;"><canvas id="canvas_periodo" role="img" aria-label="Vitórias e derrotas por período"></canvas></div>
             </div>
 
-
-
-            <div class="caixa">
+<div class="caixa">
                 <h2>K/D geral por período</h2>
                 <small>Abates ÷ mortes. A linha em 1,0 é o empate.</small>
                 <div class="grafico-area" style="height: 180px;"><canvas id="canvas_kd" role="img" aria-label="K/D por período"></canvas></div>
@@ -265,11 +250,10 @@
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
     <script>
-        var META_VITORIA = 60;             // % de referência (linha tracejada) na taxa de vitória
-        var INTERVALO_ATUALIZACAO = 10000; // atualiza a cada 10 segundos (tempo real)
-        var temporizador = null;           // guarda o timer da próxima atualização
+        var META_VITORIA = 60;             
+        var INTERVALO_ATUALIZACAO = 10000; 
+        var temporizador = null;           
 
-        // Cores vêm das variáveis do pvp.css, para o gráfico seguir o tema do site
         var estilo = getComputedStyle(document.documentElement);
         var COR_VERDE = estilo.getPropertyValue("--verde").trim();
         var COR_AMARELO = "#e0b341";
@@ -281,7 +265,6 @@
         Chart.defaults.font.family = "'Noto Sans', sans-serif";
         Chart.defaults.font.size = 12;
 
-        // Gráfico 1: vitórias por modo, em radar. Os 4 modos ficam sempre na tela (modo sem vitória fica em 0).
         var NOMES_MODOS = ["Swords", "Axe", "UHC", "SMP"];
         var graficoModos = new Chart(canvas_modos, {
             type: "radar",
@@ -312,7 +295,6 @@
             }
         });
 
-        // Vitórias e derrotas por período, em colunas empilhadas (uma coluna por período, sem espaço vazio). Aparece no lugar do radar quando um modo é escolhido.
         var graficoPeriodo = new Chart(canvas_periodo, {
             type: "bar",
             data: {
@@ -333,7 +315,6 @@
                 }
             }
         });
-        // Plugin: linha de referência do K/D em 1,0 (empate entre abates e mortes), de borda a borda
         var linhaReferenciaKD = {
             id: "linhaReferenciaKD",
             afterDatasetsDraw: function (grafico) {
@@ -352,7 +333,6 @@
             }
         };
 
-        // Gráfico 3: K/D por período, em linhas
         var graficoKD = new Chart(canvas_kd, {
             type: "line",
             data: {
@@ -381,7 +361,6 @@
             },
             plugins: [linhaReferenciaKD]
         });
-        // Busca os dados no banco pela rota /dashboard-dados e atualiza a tela
         function carregarDashboard() {
             var dias = select_periodo.value;
             var modo = select_modo_filtro.value;
@@ -405,7 +384,6 @@
                     feedback_dashboard.textContent = "Não foi possível carregar os dados: " + erro.message;
                 })
                 .finally(function () {
-                    // agenda a próxima atualização; cancela a anterior, se existir
                     if (temporizador != null) {
                         clearTimeout(temporizador);
                     }
@@ -413,46 +391,45 @@
                 });
         }
 
-        // Preenche a tela com o JSON recebido: KPIs, nível e gráficos.
         function desenharDashboard(d) {
             var k = d.kpis;
 
-            // KPIs
             if (k.partidas == 0) {
                 kpi_taxa.textContent = "—";
+                kpi_taxa.className = "kpi-numero";
                 kpi_kd.textContent = "—";
+                kpi_kd.className = "kpi-numero";
                 kpi_taxa_detalhe.textContent = "";
                 kpi_kd_detalhe.textContent = "";
                 kpi_taxa_ref.textContent = "";
                 kpi_kd_ref.textContent = "";
             } else {
                 kpi_taxa.textContent = k.taxaVitoria + "%";
+                kpi_taxa.className = "kpi-numero " + (k.taxaVitoria >= META_VITORIA ? "bom" : "ruim");
                 kpi_taxa_detalhe.textContent = k.vitorias + " vitórias em " + k.partidas + " partidas";
                 kpi_taxa_ref.innerHTML = k.taxaVitoria >= META_VITORIA
                     ? '<span class="bom">Acima da meta de ' + META_VITORIA + '%</span>'
                     : '<span class="ruim">Abaixo da meta de ' + META_VITORIA + '%</span>';
 
                 kpi_kd.textContent = String(k.kd).replace(".", ",");
+                kpi_kd.className = "kpi-numero " + (k.kd >= 1 ? "bom" : "ruim");
                 kpi_kd_detalhe.textContent = k.abates + " abates por " + k.mortes + " mortes";
                 kpi_kd_ref.textContent = k.kd >= 1 ? "Mais abates que mortes" : "Mais mortes que abates";
 
             }
 
-            // Nível: mostra o atual e quanto falta para o próximo
             kpi_nivel.textContent = d.nivel.atual || "Sem nível";
             kpi_nivel_detalhe.textContent = d.nivel.vitoriasTotais + " vitórias no total";
             kpi_nivel_ref.innerHTML = d.nivel.proximo
                 ? "Faltam <b>" + d.nivel.faltam + " vitórias</b> para " + d.nivel.proximo
                 : "Nível máximo alcançado";
 
-            // Gráfico de modos
             graficoModos.data.datasets[0].data = NOMES_MODOS.map(function (nome) {
                 var modo = d.modos.find(function (m) { return m.modo == nome; });
                 return modo ? modo.vitorias : 0;
             });
             graficoModos.update();
 
-            // Modo escolhido: mostra vitórias e derrotas por período no lugar do radar
             var modoEscolhido = d.periodo.modo;
             area_modos.style.display = modoEscolhido == 0 ? "block" : "none";
             area_periodo.style.display = modoEscolhido == 0 ? "none" : "block";
@@ -467,7 +444,6 @@
                 graficoPeriodo.update();
             }
 
-            // K/D por período (linha)
             var rotulos = d.serie.map(function (p) { return p.rotulo; });
             graficoKD.data.labels = rotulos;
             graficoKD.data.datasets[0].data = d.serie.map(function (p) { return p.kd; });

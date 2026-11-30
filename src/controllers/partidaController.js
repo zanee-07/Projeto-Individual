@@ -1,6 +1,5 @@
 var partidaModel = require("../models/partidaModel");
 
-// Confere se o texto é um número inteiro não negativo (só dígitos, sem sinal nem vírgula).
 function ehInteiroPositivo(valor) {
     let texto = String(valor);
     if (texto.length == 0) {
@@ -15,9 +14,7 @@ function ehInteiroPositivo(valor) {
     return true;
 }
 
-// Recebe os dados da partida, valida e manda para o model (mesmo caminho do cadastro).
 function registrarPartida(req, res) {
-    // Só a dona registra partidas: qualquer outro usuário recebe 403
     if (Number(req.body.idUsuarioServer) != Number(process.env.DONA_ID || 1)) {
         res.status(403).send("Apenas a dona pode registrar partidas.");
         return;
@@ -32,7 +29,6 @@ function registrarPartida(req, res) {
     if (idUsuario == undefined) {
         res.status(400).send("Usuário não identificado. Entre novamente.");
     } else if (idModo == undefined || idModo < 1 || idModo > 4) {
-        // Os modos são Swords (1), Axe (2), UHC (3) e SMP (4), na ordem do script-tabelas.sql
         res.status(400).send("Modalidade inválida.");
     } else if (resultado != "vitoria" && resultado != "derrota") {
         res.status(400).send("O resultado precisa ser vitória ou derrota.");

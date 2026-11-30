@@ -1,79 +1,33 @@
-/* =====================================================================
-   PVP.CSS — PvP Tracker
-   ---------------------------------------------------------------------
-   Visual escuro inspirado no acabamento de sites de jogos (referências
-   em /referencias), com identidade própria:
-   - Fundos quase pretos e grafite; títulos em letra de bloco
-     (Jersey 10), centralizados nas seções; etiquetas em Silkscreen.
-   - Botão principal verde com base escura; botão de destaque amarelo;
-     botão com contorno branco.
-   - Muito espaço para MÍDIA: vídeos, gifs e prints de PvP da jogadora
-     (procure por "TROQUE" no HTML para saber onde colocar).
-   - Paisagens em pixel art próprias (assets/cenas/*.svg) e minérios
-     (assets/blocos/*.svg). Nenhuma arte oficial do jogo.
 
-   GUIA DE CLASSES
-     Layout ........ .container  .header  .navbar  .faixa-aviso  .footer
-                     .secao  .secao-preta  .secao-titulo  .secao-sub
-     Botões ........ .btn  .btn-primary (verde)  .btn-destaque (amarelo)
-                     .btn-contorno  .btn-danger  .btn-block
-     Mídia ......... .midia (moldura 16:9)  .midia-vazia (espaço
-                     reservado)  .midia-moldura (moldura em pixel)
-     Página inicial  .hero  .destaque  .card-brilho  .particulas
-                     .clipes  .clipes-lista  .clipes-tela
-                     .galeria  .card-midia  .etiqueta
-     Formulário .... .pagina-form  .card  .card-form  .form-title
-                     .form-sub  .campo  .campo.invalido  .msg-erro
-                     .lista-check
-     Minérios ...... .minerio + .minerio-carvao / -ferro / -ouro /
-                     -redstone / -lapis / -esmeralda / -diamante /
-                     -netherite (blocos 3D em assets/blocos/iso-*.svg)
-     Níveis ........ .secao-niveis  .niveis  .nivel-card + .n-<minério>
-                     .nivel-bloco  .nivel-num
-     Dashboard ..... .dash  .sidebar  .dash-main  .dash-topo  .nivel
-                     .kpis  .kpi  .kpi-label  .kpi-valor  .painel
-                     .painel-titulo  .paineis  .grafico-barras  .barra
-                     .torre  .bloco-vitoria  .bloco-derrota  .tabela
-                     .badge  .modo-*
-   ===================================================================== */
 
 @import url('https://fonts.googleapis.com/css2?family=Jersey+10&family=Silkscreen:wght@400;700&family=Noto+Sans:wght@400;500;600;700&display=swap');
 
-/* ---------------------------------------------------------------------
-   1. TOKENS
-   --------------------------------------------------------------------- */
 :root {
-  /* Fundos */
-  --preto: #0e0e0e;          /* rodapé e seções mais fundas */
-  --fundo: #1b1b1b;          /* fundo padrão da página */
-  --painel: #2b2a29;         /* cards e painéis */
-  --painel-2: #353331;       /* hover / cabeçalho de card */
-  --linha: #48464a;          /* bordas e divisórias */
+  --preto: #0e0e0e;          
+  --fundo: #1b1b1b;          
+  --painel: #2b2a29;         
+  --painel-2: #353331;       
+  --linha: #48464a;          
 
-  /* Texto */
   --tinta: #ffffff;
   --tinta-suave: #c9c5be;
   --tinta-fraca: #8f8b84;
 
-  /* Ação */
   --verde: #3c8527;
-  --verde-claro: #52a535;    /* luz no topo do botão */
-  --verde-escuro: #1d4d13;   /* base do botão */
-  --verde-link: #6cc349;     /* links e detalhes */
+  --verde-claro: #52a535;    
+  --verde-escuro: #1d4d13;   
+  --verde-link: #6cc349;     
   --amarelo: #ffc93c;
   --amarelo-escuro: #c98a00;
-  --ciano: #5ee3f3;          /* moldura em pixel */
+  --ciano: #5ee3f3;          
 
-  /* Cores de dado */
   --vitoria: #6cc349;
   --derrota: #ff6b62;
 
-  /* Tipografia */
-  --fonte-bloco: 'Jersey 10', 'Noto Sans', sans-serif;   /* títulos e números */
-  --fonte-mini: 'Silkscreen', 'Noto Sans', sans-serif;    /* etiquetas pequenas */
+  --fonte-bloco: 'Jersey 10', 'Noto Sans', sans-serif;   
+  --fonte-mini: 'Silkscreen', 'Noto Sans', sans-serif;    
   --fonte-texto: 'Noto Sans', 'Segoe UI', sans-serif;
 
-  /* Espaçamento (módulo de 8px) */
   --e1: 8px;
   --e2: 16px;
   --e3: 24px;
@@ -85,21 +39,16 @@
   --altura-header: 72px;
 }
 
-/* ---------------------------------------------------------------------
-   2. BASE
-   --------------------------------------------------------------------- */
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
 
-/* Base da página: rolagem suave ao clicar em âncoras. */
 html {
   scrollbar-color: var(--linha) var(--preto);
 }
 
-/* Corpo da página: coluna vertical, fundo e fonte padrão. */
 body {
   margin: 0;
   min-height: 100vh;
@@ -115,24 +64,21 @@ body {
 }
 
 body > main,
-/* Ajuste da dashboard dentro do body. */
+
 body > .dash {
   flex: 1;
 }
 
-/* Cor da seleção de texto com o mouse. */
 ::selection {
   background-color: var(--verde);
   color: #fff;
 }
 
-/* Títulos: fonte pixelada e cor clara. */
 h1, h2, h3 {
   margin: 0 0 var(--e2);
   text-wrap: balance;
 }
 
-/* títulos grandes em letra de bloco */
 h1, h2 {
   font-family: var(--fonte-bloco);
   font-weight: 400;
@@ -144,7 +90,6 @@ h1, h2 {
 h1 { font-size: clamp(56px, 7vw, 96px); }
 h2 { font-size: clamp(44px, 4.8vw, 72px); }
 
-/* títulos menores em texto normal, para ler bem */
 h3 {
   font-family: var(--fonte-texto);
   font-weight: 700;
@@ -152,44 +97,36 @@ h3 {
   line-height: 1.3;
 }
 
-/* Parágrafos: cor suave e entrelinha confortável. */
 p {
   margin: 0 0 var(--e2);
 }
 
-/* Links: cor de destaque e sem sublinhado. */
 a {
   color: var(--verde-link);
   text-underline-offset: 4px;
 }
 
-/* Contorno de foco para navegação por teclado (acessibilidade). */
 :focus-visible {
   outline: 3px solid var(--amarelo);
   outline-offset: 3px;
 }
 
 img,
-/* Vídeos ocupam a largura do bloco. */
+
 video {
   display: block;
   max-width: 100%;
 }
 
-/* Largura máxima do conteúdo, centralizada, com margens laterais. */
 .container {
   width: min(1240px, 100% - 64px);
   margin-inline: auto;
 }
 
-/* Texto de apoio, em cor mais discreta. */
 .texto-suave {
   color: var(--tinta-suave);
 }
 
-/* ---------------------------------------------------------------------
-   3. HEADER / FAIXA DE AVISO / FOOTER
-   --------------------------------------------------------------------- */
 .header {
   height: var(--altura-header);
   background-color: var(--fundo);
@@ -198,7 +135,6 @@ video {
   z-index: 2;
 }
 
-/* Alinha logo e menu na mesma linha. */
 .header .container {
   height: 100%;
   display: flex;
@@ -207,7 +143,6 @@ video {
   gap: var(--e2);
 }
 
-/* Logotipo em fonte de bloco. */
 .logo {
   display: inline-flex;
   align-items: center;
@@ -221,7 +156,6 @@ video {
   white-space: nowrap;
 }
 
-/* bloquinho de diamante ao lado do nome */
 .logo::before {
   content: "";
   width: 32px;
@@ -230,7 +164,6 @@ video {
   image-rendering: pixelated;
 }
 
-/* Lista do menu de navegação. */
 .navbar {
   display: flex;
   align-items: center;
@@ -240,7 +173,6 @@ video {
   padding: 0;
 }
 
-/* Links do menu em maiúsculas. */
 .navbar a:not(.btn) {
   font-weight: 700;
   font-size: 14px;
@@ -253,18 +185,16 @@ video {
 }
 
 .navbar a:not(.btn):hover,
-/* Item do menu da página atual, com linha de destaque. */
+
 .navbar a.ativo {
   border-bottom-color: var(--verde-link);
 }
 
-/* botão "Criar conta" do menu: verde em contorno, como nas referências */
 .navbar .btn {
   padding: 9px 16px;
   font-size: 14px;
 }
 
-/* faixa fina de grama abaixo do header (login e cadastro) */
 .borda-grama {
   height: 16px;
   background: url('../assets/blocos/grama.svg') repeat-x;
@@ -272,7 +202,6 @@ video {
   image-rendering: pixelated;
 }
 
-/* faixa fina de aviso abaixo do header */
 .faixa-aviso {
   padding: 12px 0;
   text-align: center;
@@ -281,14 +210,12 @@ video {
   border-bottom: 2px solid #000;
 }
 
-/* Destaque em amarelo dentro da faixa de aviso. */
 .faixa-aviso b {
   color: var(--amarelo);
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
 
-/* Rodapé do site. */
 .footer {
   padding: var(--e8) 0 var(--e4);
   background-color: var(--preto);
@@ -297,7 +224,6 @@ video {
   color: var(--tinta-suave);
 }
 
-/* rodapé simples (login, cadastro): logo de um lado, texto do outro */
 .footer > .container:not(:has(.footer-grid)) {
   display: flex;
   justify-content: space-between;
@@ -306,7 +232,6 @@ video {
   gap: var(--e2);
 }
 
-/* Grade do rodapé, com colunas de links. */
 .footer-grid {
   display: grid;
   grid-template-columns: 1.4fr 1fr 1fr;
@@ -314,7 +239,6 @@ video {
   padding-bottom: var(--e6);
 }
 
-/* Títulos das colunas do rodapé. */
 .footer h4 {
   margin: 0 0 var(--e1);
   font-size: 17px;
@@ -322,7 +246,6 @@ video {
   color: var(--tinta);
 }
 
-/* Lista de links do rodapé, sem marcadores. */
 .footer ul {
   list-style: none;
   margin: 0;
@@ -331,26 +254,20 @@ video {
   gap: 6px;
 }
 
-/* Links do rodapé. */
 .footer a {
   text-decoration: none;
 }
 
-/* Links do rodapé ao passar o mouse. */
 .footer a:hover {
   text-decoration: underline;
 }
 
-/* Linha de copyright do rodapé. */
 .footer-base {
   padding-top: var(--e3);
   border-top: 1px solid var(--linha);
   color: var(--tinta-fraca);
 }
 
-/* ---------------------------------------------------------------------
-   4. BOTÕES — luz no topo, base escura, seta desenhada em CSS
-   --------------------------------------------------------------------- */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -373,7 +290,6 @@ video {
   transition: filter 0.15s ease-out, transform 0.1s ease-out;
 }
 
-/* setinha ">" feita com bordas (sem caractere de texto) */
 .btn::after {
   content: "";
   width: 8px;
@@ -384,13 +300,11 @@ video {
   margin-left: -2px;
 }
 
-/* reflexo de luz que atravessa o botão no hover */
 .btn {
   position: relative;
   overflow: hidden;
 }
 
-/* Reflexo de luz que atravessa o botão. */
 .btn::before {
   content: "";
   position: absolute;
@@ -403,102 +317,83 @@ video {
   pointer-events: none;
 }
 
-/* Dispara o reflexo quando o mouse passa por cima. */
 .btn:hover::before {
   animation: reflexo-botao 0.7s ease-out;
 }
 
-/* Animação do reflexo do botão. */
 @keyframes reflexo-botao {
   to { left: 130%; }
 }
 
-/* Botão sem setinha. */
 .btn.sem-seta::after {
   display: none;
 }
 
-/* Botão ao passar o mouse: fica mais claro. */
 .btn:hover {
   filter: brightness(1.12);
 }
 
-/* Botão ao clicar: afunda. */
 .btn:active {
   transform: translateY(2px);
   box-shadow: inset 0 4px 0 rgba(0, 0, 0, 0.35);
 }
 
-/* Botão desativado: meio transparente e sem clique. */
 .btn:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
 
-/* Botão principal (verde) com chanfro 3D. */
 .btn-primary {
   background-color: var(--verde);
   box-shadow: inset 0 3px 0 var(--verde-claro), inset 0 -5px 0 var(--verde-escuro);
 }
 
-/* Botão de destaque (amarelo). */
 .btn-destaque {
   color: #1b1b1b;
   background-color: var(--amarelo);
   box-shadow: inset 0 3px 0 #ffe08a, inset 0 -5px 0 var(--amarelo-escuro);
 }
 
-/* Botão só com borda. */
 .btn-contorno {
   background-color: transparent;
   border: 2px solid var(--tinta);
   box-shadow: none;
 }
 
-/* Fundo leve no hover do botão de contorno. */
 .btn-contorno:hover {
   background-color: rgba(255, 255, 255, 0.08);
 }
 
-/* Botão vermelho (ex.: Sair). */
 .btn-danger {
   background-color: #8f1f1f;
   box-shadow: inset 0 2px 0 #b83a3a, inset 0 -4px 0 #4d0d0d;
 }
 
-/* Botão que ocupa a largura toda. */
 .btn-block {
   display: flex;
   width: 100%;
 }
 
-/* ---------------------------------------------------------------------
-   5. SEÇÕES
-   --------------------------------------------------------------------- */
 .secao {
   position: relative;
   padding: var(--e12) 0;
   background-color: var(--fundo);
 }
 
-/* Seção com fundo mais escuro. */
 .secao-preta {
   background-color: var(--preto);
 }
 
-/* Seção com cenário noturno (imagem de fundo). */
 .secao-noite {
   background: #0b1228 url('../assets/cenas/noite.svg') center bottom / cover no-repeat;
   image-rendering: pixelated;
 }
 
-/* Título centralizado de cada seção. */
 .secao-titulo {
   text-align: center;
   margin-bottom: var(--e2);
 }
 
-/* Subtítulo centralizado de cada seção. */
 .secao-sub {
   text-align: center;
   max-width: 60ch;
@@ -507,9 +402,6 @@ video {
   font-size: 17px;
 }
 
-/* ---------------------------------------------------------------------
-   6. MÍDIA — espaços para os vídeos, gifs e prints da jogadora
-   --------------------------------------------------------------------- */
 .midia {
   position: relative;
   aspect-ratio: 16 / 9;
@@ -517,16 +409,14 @@ video {
   background-color: #000;
 }
 
-/* a mídia (img, video ou gif) preenche a moldura */
 .midia > img,
-/* O vídeo preenche a caixa de mídia. */
+
 .midia > video {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-/* espaço reservado enquanto a mídia não é colocada */
 .midia-vazia {
   display: grid;
   place-content: center;
@@ -540,7 +430,6 @@ video {
   border: 2px dashed var(--linha);
 }
 
-/* Título do placeholder. */
 .midia-vazia b {
   font-family: var(--fonte-mini);
   font-size: 18px;
@@ -548,13 +437,11 @@ video {
   color: var(--tinta);
 }
 
-/* Caminho do arquivo esperado no placeholder. */
 .midia-vazia code {
   color: var(--verde-link);
   font-size: 13px;
 }
 
-/* ícone de "play" desenhado em CSS */
 .midia-vazia::before {
   content: "";
   justify-self: center;
@@ -562,10 +449,9 @@ video {
   height: 28px;
   margin-bottom: var(--e1);
   background-color: var(--tinta-suave);
-  clip-path: polygon(0 0, 100% 50%, 0 100%);   /* triângulo apontando para a direita */
+  clip-path: polygon(0 0, 100% 50%, 0 100%);   
 }
 
-/* moldura em pixel com cantos recortados (destaque principal) */
 .midia-moldura {
   position: relative;
   padding: 10px;
@@ -573,7 +459,7 @@ video {
 }
 
 .midia-moldura::before,
-/* Cantos recortados da moldura. */
+
 .midia-moldura::after {
   content: "";
   position: absolute;
@@ -586,13 +472,9 @@ video {
 .midia-moldura::before { top: -16px; left: -16px; }
 .midia-moldura::after  { bottom: -16px; right: -16px; }
 
-/* ---------------------------------------------------------------------
-   7. PÁGINA INICIAL
-   --------------------------------------------------------------------- */
-/* HERO: paisagem em tela cheia; um vídeo/gif seu pode ficar por cima */
 .hero {
   position: relative;
-  min-height: min(calc(100vh - 122px), 720px); /* ocupa a tela abaixo do cabeçalho e da faixa */
+  min-height: min(calc(100vh - 122px), 720px); 
   display: grid;
   align-items: end;
   background: #7fbcf5 url('../assets/cenas/dia.svg') center bottom / cover no-repeat;
@@ -600,18 +482,16 @@ video {
   overflow: hidden;
 }
 
-/* Imagem de fundo do hero (GIF), cobrindo toda a seção. object-position corta o topo. */
 .hero-video {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center bottom; /* corta a parte de cima do GIF */
+  object-position: center bottom; 
   image-rendering: auto;
 }
 
-/* texto direto sobre o gif; sombra dura (sem desfoque) para manter a leitura */
 .hero-conteudo {
   position: relative;
   padding: var(--e6) 0 var(--e8);
@@ -619,7 +499,6 @@ video {
   text-shadow: 3px 3px 0 #000;
 }
 
-/* Duas colunas: título à esquerda, texto e botões à direita. */
 .hero-conteudo .container {
   display: grid;
   grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
@@ -627,24 +506,20 @@ video {
   align-items: center;
 }
 
-/* texto e botões da coluna da direita descem para deixar o GIF visível */
 .hero-conteudo .container > div:last-child {
   margin-top: 280px;
 }
 
-/* Título do hero. */
 .hero h1 {
   margin: 0;
 }
 
-/* Parágrafo do hero: painel escuro translúcido em estilo pixel. */
 .hero-texto {
-  font-family: var(--fonte-texto); /* Noto Sans, a fonte de texto do DESIGN.md */
+  font-family: var(--fonte-texto); 
   font-size: 19px;
   font-weight: 500;
   line-height: 1.55;
-  color: #ffffff; /* branco: o texto fica sobre o GIF, então o cinza perdia contraste */
-  /* painel em pixel: fundo escuro translúcido, borda sólida e sombra dura (sem brilho) */
+  color: #ffffff; 
   background-color: rgba(14, 14, 14, 0.72);
   border: 3px solid #000;
   box-shadow: 4px 4px 0 #000, inset 0 0 0 2px rgba(255, 255, 255, 0.12);
@@ -654,7 +529,6 @@ video {
   margin-bottom: var(--e3);
 }
 
-/* Linha dos botões do hero. */
 .hero-acoes {
   display: flex;
   flex-wrap: wrap;
@@ -662,12 +536,10 @@ video {
   gap: var(--e3);
 }
 
-/* DESTAQUE: mídia emoldurada + texto (como "Desbrave o desconhecido") */
 .destaque {
   background-color: #0f1b33;
 }
 
-/* Grade de duas colunas da seção de destaque. */
 .destaque-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
@@ -675,19 +547,16 @@ video {
   align-items: center;
 }
 
-/* Título da seção de destaque. */
 .destaque h2 {
   font-size: clamp(48px, 5.4vw, 84px);
 }
 
-/* Texto da seção de destaque. */
 .destaque p {
   color: var(--tinta-suave);
   font-size: 17px;
   margin-bottom: var(--e4);
 }
 
-/* NÍVEL: título amarelo + card brilhante com partículas */
 .nivel-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
@@ -695,13 +564,11 @@ video {
   align-items: center;
 }
 
-/* Título amarelo da seção de níveis. */
 .titulo-amarelo {
   color: var(--amarelo);
   font-size: clamp(52px, 6.6vw, 100px);
 }
 
-/* Card de destaque do nível atual, com brilho dourado. */
 .card-brilho {
   position: relative;
   padding: var(--e3);
@@ -709,7 +576,6 @@ video {
   box-shadow: 0 0 0 2px #000, 0 0 70px rgba(255, 201, 60, 0.45);
 }
 
-/* Bloco de minério dentro do card de destaque. */
 .card-brilho .minerio {
   --tamanho: 100%;
   aspect-ratio: 1;
@@ -720,13 +586,11 @@ video {
   display: block;
 }
 
-/* Título do card de destaque. */
 .card-brilho h3 {
   font-size: 24px;
   margin-bottom: var(--e1);
 }
 
-/* Rodapé do card (próximo nível). */
 .card-brilho-rodape {
   display: flex;
   justify-content: space-between;
@@ -735,14 +599,12 @@ video {
   font-weight: 600;
 }
 
-/* Destaque no rodapé do card. */
 .card-brilho-rodape b {
   font-family: var(--fonte-mini);
   color: var(--vitoria);
   font-size: 18px;
 }
 
-/* partículas douradas flutuando (puro CSS) */
 .particulas {
   position: absolute;
   inset: 0;
@@ -751,7 +613,7 @@ video {
 }
 
 .particulas::before,
-/* Partículas douradas que flutuam (animação). */
+
 .particulas::after {
   content: "";
   position: absolute;
@@ -776,15 +638,11 @@ video {
   animation-delay: -4s;
 }
 
-/* Animação de subir e descer das partículas. */
 @keyframes flutuar {
   from { transform: translateY(40px); }
   to   { transform: translateY(-60px); }
 }
 
-/* CLIPES POR MODO: lista à esquerda, vídeo grande à direita.
-   Funciona sem JavaScript: cada item é um link para o vídeo (#id) e o
-   CSS mostra o vídeo que está no endereço (:target). */
 .clipes {
   display: grid;
   grid-template-columns: minmax(220px, 360px) minmax(0, 1fr);
@@ -793,7 +651,6 @@ video {
   box-shadow: inset 0 0 0 4px var(--painel-2);
 }
 
-/* Lista de modos à esquerda na seção de clipes. */
 .clipes-lista {
   list-style: none;
   margin: 0;
@@ -801,7 +658,6 @@ video {
   border-right: 2px solid #000;
 }
 
-/* Item da lista de clipes. */
 .clipes-lista a {
   display: flex;
   align-items: center;
@@ -815,46 +671,38 @@ video {
   background-color: var(--painel);
 }
 
-/* Item da lista ao passar o mouse. */
 .clipes-lista a:hover {
   background-color: var(--painel-2);
 }
 
-/* Ícone do minério no item da lista. */
 .clipes-lista .minerio {
   --tamanho: 40px;
 }
 
-/* Área do vídeo do clipe escolhido. */
 .clipes-tela {
   padding: var(--e3);
 }
 
-/* Um clipe (escondido até ser escolhido). */
 .clipe {
   display: none;
 }
 
-/* Título do clipe. */
 .clipe h3 {
   margin: var(--e2) 0 0;
 }
 
-/* mostra o clipe escolhido; sem escolha, mostra o primeiro */
 .clipe:target,
-/* Sem escolha, mostra o primeiro clipe. */
+
 .clipes-tela:not(:has(.clipe:target)) .clipe:first-child {
   display: block;
 }
 
-/* GALERIA: cards com imagem em cima e legenda escura (como "Notícias") */
 .galeria {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
   gap: var(--e4);
 }
 
-/* Card de um print da galeria. */
 .card-midia {
   display: flex;
   flex-direction: column;
@@ -865,14 +713,13 @@ video {
   transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.4s;
 }
 
-/* Card sobe levemente ao passar o mouse. */
 .card-midia:hover {
   transform: translateY(-6px);
   border-bottom-color: var(--verde-link);
 }
 
 .card-midia .midia > *,
-/* Ícone do placeholder dentro do card. */
+
 .card-midia .midia-vazia::before {
   transition: transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
@@ -882,12 +729,10 @@ video {
   transform: scale(1.1);
 }
 
-/* Imagem do card da galeria. */
 .card-midia .midia {
   aspect-ratio: 4 / 3;
 }
 
-/* Legenda do card da galeria. */
 .card-midia-texto {
   padding: var(--e2);
 }
@@ -899,7 +744,6 @@ video {
   line-height: 1.35;
 }
 
-/* Etiqueta com o modo (ex.: SMP). */
 .etiqueta {
   display: inline-block;
   padding: 1px 6px;
@@ -910,19 +754,11 @@ video {
   background-color: var(--tinta);
 }
 
-/* NÍVEIS: 8 cards de minério, cada um com a sua "personalidade".
-   Camadas que se mexem em ritmos diferentes (inspirado no site de referência):
-   - o card sobe e cresce um pouco;
-   - o bloco flutua sozinho e, no hover, salta e brilha na cor do minério;
-   - partículas próprias de cada minério sobem;
-   - uma frase escondida aparece deslizando;
-   - a seção inteira ganha a cor do minério em que o mouse está. */
 .secao-niveis {
   --amb: transparent;
   overflow: hidden;
 }
 
-/* luz ambiente da seção, na cor do card em foco */
 .secao-niveis::before {
   content: "";
   position: absolute;
@@ -943,7 +779,6 @@ video {
 .secao-niveis:has(.n-diamante:hover)  { --amb: #4aedd9; }
 .secao-niveis:has(.n-netherite:hover) { --amb: #ff6a1f; }
 
-/* Grade dos 5 níveis. */
 .niveis {
   position: relative;
   display: grid;
@@ -954,7 +789,6 @@ video {
   padding: 0;
 }
 
-/* cor de cada minério (usada no brilho, nas partículas e no texto) */
 .n-carvao    { --cor: #a8a8a8; }
 .n-ferro     { --cor: #e8c3a8; }
 .n-ouro      { --cor: #fcee4b; }
@@ -964,7 +798,6 @@ video {
 .n-diamante  { --cor: #4aedd9; }
 .n-netherite { --cor: #ff7a2e; }
 
-/* Card de um nível. */
 .nivel-card {
   position: relative;
   display: flex;
@@ -978,19 +811,16 @@ video {
   overflow: hidden;
   isolation: isolate;
   transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.5s ease-out, border-color 0.5s;
-  /* entrada: os cards sobem um depois do outro ao carregar */
   animation: entrar 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
   animation-delay: calc(var(--i, 0) * 70ms);
 }
 
-/* Card sobe no hover. */
 .nivel-card:hover {
   transform: translateY(-10px) scale(1.03);
   border-bottom-color: var(--cor);
   box-shadow: 0 24px 50px -20px #000, 0 0 40px -8px var(--cor);
 }
 
-/* halo de luz atrás do bloco */
 .nivel-card::before {
   content: "";
   position: absolute;
@@ -1010,7 +840,6 @@ video {
   opacity: 0.35;
 }
 
-/* partículas na cor do minério (desenhadas com box-shadow) */
 .nivel-card::after {
   content: "";
   position: absolute;
@@ -1031,7 +860,6 @@ video {
   animation: subir-particulas 1.4s ease-out infinite;
 }
 
-/* Área do minério dentro do card. */
 .nivel-bloco {
   position: relative;
   width: 112px;
@@ -1046,7 +874,6 @@ video {
   transition: transform 0.45s cubic-bezier(0.3, 1.6, 0.5, 1), filter 0.45s;
 }
 
-/* sombra no "chão" que diminui quando o bloco sobe */
 .nivel-bloco::after {
   content: "";
   position: absolute;
@@ -1069,7 +896,6 @@ video {
   opacity: 0.5;
 }
 
-/* Número do nível (ex.: NÍVEL 3). */
 .nivel-num {
   font-family: var(--fonte-mini);
   font-size: 12px;
@@ -1078,7 +904,14 @@ video {
   transition: color 0.4s;
 }
 
-/* Nome do nível. */
+.nivel-vitorias {
+  display: block;
+  font-family: var(--fonte-mini);
+  font-size: 12px;
+  color: var(--tinta-suave);
+  margin-top: var(--e1);
+}
+
 .nivel-card b {
   font-family: var(--fonte-bloco);
   font-weight: 400;
@@ -1094,7 +927,6 @@ video {
   color: var(--cor);
 }
 
-/* frase escondida que aparece no hover */
 .nivel-card em {
   font-style: normal;
   font-size: 14px;
@@ -1109,9 +941,6 @@ video {
   transform: none;
 }
 
-/* ---- personalidades ---- */
-
-/* carvão: fumaça cinza, lenta e borrada */
 .n-carvao::after {
   width: 14px;
   height: 14px;
@@ -1122,21 +951,16 @@ video {
   animation-duration: 2.4s;
 }
 
-/* ferro e diamante ficam como os outros níveis: sem reflexo de luz próprio */
-
-/* ouro e esmeralda: as partículas piscam enquanto sobem */
 .n-ouro:hover::after,
-/* Brilho do esmeralda no hover. */
+
 .n-esmeralda:hover::after {
   animation: subir-particulas 1.4s ease-out infinite, piscar 0.35s steps(2) infinite;
 }
 
-/* redstone: pulso de energia */
 .n-redstone:hover .nivel-bloco .minerio {
   animation: pulso-redstone 0.9s ease-in-out infinite;
 }
 
-/* lápis: onda azul se espalhando a partir do bloco */
 .n-lapis .nivel-bloco::before {
   content: "";
   position: absolute;
@@ -1154,13 +978,10 @@ video {
   animation: onda 1.2s ease-out infinite;
 }
 
-/* netherite: brasas subindo + tremor de calor */
 .n-netherite {
   background-color: #2a2022;
 }
 
-/* o tremor fica no bloco, não no card: o card já usa "animation" para a entrada,
-   e trocá-la no hover fazia o card sumir ao tirar o mouse */
 .n-netherite:hover .nivel-bloco {
   animation: tremor 0.18s linear infinite;
 }
@@ -1169,7 +990,6 @@ video {
   animation: subir-particulas 1s ease-in infinite;
 }
 
-/* telas de toque não têm hover: a frase fica sempre visível */
 @media (hover: none) {
   .nivel-card em {
     opacity: 1;
@@ -1177,48 +997,40 @@ video {
   }
 }
 
-/* Animação de entrada dos cards. */
 @keyframes entrar {
   from { opacity: 0; transform: translateY(30px); }
 }
 
-/* Bloco flutua suavemente. */
 @keyframes flutuar-bloco {
   from { transform: translateY(0); }
   to   { transform: translateY(-8px); }
 }
 
-/* Partículas sobem. */
 @keyframes subir-particulas {
   0%   { opacity: 0; transform: translateY(20px) scale(0.6); }
   25%  { opacity: 1; }
   100% { opacity: 0; transform: translateY(-120px) scale(1); }
 }
 
-/* Piscar das partículas. */
 @keyframes piscar {
   50% { filter: brightness(1.8); }
 }
 
-/* Reflexo de luz. */
 @keyframes reflexo {
   from { background-position: 150% 0; }
   to   { background-position: -50% 0; }
 }
 
-/* Pulso do redstone. */
 @keyframes pulso-redstone {
   0%, 100% { transform: translateY(-14px) scale(1.12) rotate(-3deg); filter: drop-shadow(0 0 6px var(--cor)); }
   50%      { transform: translateY(-14px) scale(1.18) rotate(-3deg); filter: drop-shadow(0 0 24px var(--cor)) brightness(1.25); }
 }
 
-/* Onda azul do lápis. */
 @keyframes onda {
   0%   { opacity: 0.9; transform: translate(-50%, -50%) scale(0.3) rotate(45deg); }
   100% { opacity: 0;   transform: translate(-50%, -50%) scale(1.8) rotate(45deg); }
 }
 
-/* Tremor de calor do netherite. */
 @keyframes tremor {
   0%   { transform: translateY(-10px) scale(1.03) translateX(0); }
   25%  { transform: translateY(-11px) scale(1.03) translateX(1px); }
@@ -1226,7 +1038,6 @@ video {
   75%  { transform: translateY(-9px)  scale(1.03) translateX(1px); }
 }
 
-/* chamada final */
 .cta {
   text-align: center;
 }
@@ -1236,15 +1047,11 @@ video {
   margin-bottom: var(--e4);
 }
 
-/* ---------------------------------------------------------------------
-   8. MINÉRIOS — ícones em pixel que "quebram" no hover
-   --------------------------------------------------------------------- */
 .minerio {
   position: relative;
   display: inline-block;
   width: var(--tamanho, 48px);
   height: var(--tamanho, 48px);
-  /* contain: a imagem mantém a proporção original, sem esticar */
   background-size: contain;
   background-repeat: no-repeat;
   background-position: center;
@@ -1252,7 +1059,6 @@ video {
   flex-shrink: 0;
 }
 
-/* os 5 níveis usam as imagens de referência (public/assets/minerios) */
 .minerio-carvao    { background-image: url('../assets/minerios/carvao.png'); }
 .minerio-ferro     { background-image: url('../assets/minerios/ferro.png'); }
 .minerio-ouro      { background-image: url('../assets/minerios/ouro.png'); }
@@ -1260,7 +1066,6 @@ video {
 .minerio-netherite { background-image: url('../assets/minerios/netherite.png'); }
 .minerio-grama     { background-image: url('../assets/blocos/grama.svg'); }
 
-/* Quem prefere menos movimento não vê as animações. */
 @media (prefers-reduced-motion: reduce) {
   .nivel-card,
   .nivel-card::after,
@@ -1272,9 +1077,6 @@ video {
   }
 }
 
-/* ---------------------------------------------------------------------
-   9. SESSÃO BLOCO A BLOCO
-   --------------------------------------------------------------------- */
 .torre {
   display: flex;
   flex-wrap: wrap;
@@ -1284,7 +1086,6 @@ video {
   padding: 0;
 }
 
-/* Cada bloco da sequência. */
 .torre li {
   width: 24px;
   height: 24px;
@@ -1295,7 +1096,6 @@ video {
 .bloco-vitoria { background-color: var(--verde); }
 .bloco-derrota { background-color: #b23a32; }
 
-/* Legenda da sequência. */
 .torre-legenda {
   display: flex;
   flex-wrap: wrap;
@@ -1317,16 +1117,12 @@ video {
 .torre-legenda .legenda-vitoria::before { background-color: var(--verde); }
 .torre-legenda .legenda-derrota::before { background-color: #b23a32; }
 
-/* ---------------------------------------------------------------------
-   10. FORMULÁRIOS (login / cadastro) — card sobre a paisagem
-   --------------------------------------------------------------------- */
 .pagina-form {
   padding: var(--e8) 0 var(--e12);
   background: #0b1228 url('../assets/cenas/noite.svg') center bottom / cover no-repeat;
   image-rendering: pixelated;
 }
 
-/* Cartão do formulário. */
 .card {
   background-color: var(--painel);
   border: 2px solid #000;
@@ -1334,13 +1130,11 @@ video {
   padding: var(--e6) var(--e6) var(--e4);
 }
 
-/* Cartão com o formulário e a faixa de grama. */
 .card-form {
   width: min(480px, 100% - 32px);
   margin-inline: auto;
 }
 
-/* Título do formulário. */
 .form-title {
   font-family: var(--fonte-bloco);
   font-weight: 400;
@@ -1350,14 +1144,12 @@ video {
   margin-bottom: var(--e1);
 }
 
-/* Subtítulo do formulário. */
 .form-sub {
   text-align: center;
   color: var(--tinta-suave);
   margin-bottom: var(--e4);
 }
 
-/* Campo do formulário (rótulo e entrada). */
 .campo {
   display: flex;
   flex-direction: column;
@@ -1366,7 +1158,7 @@ video {
 }
 
 .campo label,
-/* Rótulo do campo. */
+
 .campo span {
   font-size: 14px;
   font-weight: 600;
@@ -1375,7 +1167,7 @@ video {
 
 .campo input,
 .campo select,
-/* Área de texto do formulário. */
+
 .campo textarea {
   padding: 12px 14px;
   font-family: var(--fonte-texto);
@@ -1392,37 +1184,33 @@ video {
 }
 
 .campo input::placeholder,
-/* Texto de exemplo dentro do campo. */
+
 .campo textarea::placeholder {
   color: var(--tinta-fraca);
 }
 
 .campo input:focus,
-/* Campo focado: borda destacada. */
+
 .campo textarea:focus {
   outline: none;
   border-color: var(--verde-link);
 }
 
-/* Campo desativado. */
 .campo input:disabled {
   color: var(--tinta-suave);
   opacity: 0.7;
 }
 
-/* Campo com erro: borda vermelha. */
 .campo.invalido input {
   border-color: var(--derrota);
 }
 
-/* Mensagem de erro do formulário. */
 .msg-erro {
   font-size: 13px;
   color: var(--derrota);
   min-height: 1em;
 }
 
-/* Links no fim do formulário (ex.: criar conta). */
 .form-rodape {
   margin: var(--e3) 0 0;
   padding-top: var(--e3);
@@ -1432,7 +1220,6 @@ video {
   text-align: center;
 }
 
-/* lista de vantagens com "check" desenhado em CSS */
 .lista-check {
   list-style: none;
   margin: 0;
@@ -1448,7 +1235,6 @@ video {
   padding-left: 26px;
 }
 
-/* Check desenhado em CSS. */
 .lista-check li::before {
   content: "";
   position: absolute;
@@ -1461,16 +1247,12 @@ video {
   transform: rotate(45deg);
 }
 
-/* ---------------------------------------------------------------------
-   11. DASHBOARD
-   --------------------------------------------------------------------- */
 .dash {
   display: grid;
   grid-template-columns: 256px minmax(0, 1fr);
   min-height: 100vh;
 }
 
-/* Barra lateral da dashboard. */
 .sidebar {
   display: flex;
   flex-direction: column;
@@ -1480,13 +1262,11 @@ video {
   border-right: 2px solid #000;
 }
 
-/* Logo na barra lateral. */
 .sidebar .logo {
   font-size: 26px;
   margin: 0 var(--e1) var(--e4);
 }
 
-/* Saudação com o nome do usuário. */
 .sidebar .saudacao {
   font-size: 13px;
   color: var(--tinta-suave);
@@ -1497,7 +1277,6 @@ video {
   color: var(--tinta);
 }
 
-/* Links da barra lateral. */
 .sidebar > a:not(.logo) {
   padding: 12px 14px;
   font-size: 14px;
@@ -1513,19 +1292,16 @@ video {
   background-color: var(--painel);
 }
 
-/* Link da página atual. */
 .sidebar > a.ativo {
   color: var(--tinta);
   background-color: var(--painel-2);
 }
 
-/* Botão Sair. */
 .sidebar .btn-danger {
   margin-top: auto;
   font-size: 14px;
 }
 
-/* Área principal da dashboard. */
 .dash-main {
   display: flex;
   flex-direction: column;
@@ -1533,7 +1309,6 @@ video {
   padding: var(--e6);
 }
 
-/* Cabeçalho da área principal. */
 .dash-topo {
   display: flex;
   flex-wrap: wrap;
@@ -1547,7 +1322,6 @@ video {
   margin: 0;
 }
 
-/* Selo 'Dados de exemplo'. */
 .selo-exemplo {
   font-family: var(--fonte-mini);
   font-size: 13px;
@@ -1557,14 +1331,12 @@ video {
   background-color: var(--amarelo);
 }
 
-/* Painel (caixa) genérico da dashboard. */
 .painel {
   background-color: var(--painel);
   border: 2px solid #000;
   padding: var(--e4);
 }
 
-/* Título de um painel. */
 .painel-titulo {
   font-family: var(--fonte-bloco);
   font-weight: 400;
@@ -1573,7 +1345,6 @@ video {
   margin: 0 0 var(--e3);
 }
 
-/* Grade dos painéis. */
 .paineis {
   display: grid;
   grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
@@ -1591,7 +1362,6 @@ video {
   height: auto;
 }
 
-/* Nível atual: card com brilho dourado */
 .nivel {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) minmax(0, 360px);
@@ -1620,7 +1390,6 @@ video {
   color: var(--tinta-suave);
 }
 
-/* Escala de minérios (níveis já alcançados). */
 .nivel-escala {
   display: flex;
   flex-wrap: wrap;
@@ -1637,21 +1406,18 @@ video {
   opacity: 1;
 }
 
-/* Nível atual, destacado na escala. */
 .nivel-escala .minerio.atual {
   opacity: 1;
   outline: 2px solid var(--amarelo);
   outline-offset: 2px;
 }
 
-/* Indicadores */
 .kpis {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: var(--e3);
 }
 
-/* Um indicador. */
 .kpi {
   display: grid;
   grid-template-columns: 1fr auto;
@@ -1669,7 +1435,6 @@ video {
   grid-row: 1;
 }
 
-/* Número do indicador. */
 .kpi-valor {
   grid-column: 1;
   grid-row: 1;
@@ -1680,7 +1445,6 @@ video {
   font-variant-numeric: tabular-nums;
 }
 
-/* Nome do indicador. */
 .kpi-label {
   grid-column: 1 / -1;
   grid-row: 2;
@@ -1689,7 +1453,6 @@ video {
   color: var(--tinta-suave);
 }
 
-/* Gráfico de barras (uma série, um tom) */
 .grafico-barras {
   display: flex;
   justify-content: space-around;
@@ -1703,7 +1466,6 @@ video {
   background-size: 100% 25%;
 }
 
-/* Uma barra do gráfico. */
 .barra {
   position: relative;
   flex: 1;
@@ -1718,7 +1480,6 @@ video {
   background-color: var(--verde-claro);
 }
 
-/* Valor sobre a barra. */
 .barra-valor {
   position: absolute;
   bottom: 100%;
@@ -1731,7 +1492,6 @@ video {
   color: var(--tinta);
 }
 
-/* Legendas do gráfico. */
 .grafico-legendas {
   display: flex;
   justify-content: space-around;
@@ -1747,7 +1507,6 @@ video {
   color: var(--tinta-suave);
 }
 
-/* Tabela */
 .tabela {
   width: 100%;
   border-collapse: collapse;
@@ -1772,7 +1531,6 @@ video {
   border-bottom: 1px solid #3a3836;
 }
 
-/* Etiqueta pequena com o modo. */
 .badge {
   display: inline-block;
   padding: 1px 6px;
@@ -1790,16 +1548,12 @@ video {
 .resultado-vitoria { color: var(--vitoria); font-weight: 700; }
 .resultado-derrota { color: var(--derrota); font-weight: 700; }
 
-/* ---------------------------------------------------------------------
-   12. MURAL DE AVISOS (classes geradas pelo JS do mural)
-   --------------------------------------------------------------------- */
 .feed-container {
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
 
-/* Card de publicação do feed. */
 .publicacao {
   display: flex;
   flex-direction: column;
@@ -1837,9 +1591,6 @@ video {
   background-color: rgba(255, 255, 255, 0.08);
 }
 
-/* ---------------------------------------------------------------------
-   13. ESTADOS CONTROLADOS PELO JS (sessao.js, login, cadastro)
-   --------------------------------------------------------------------- */
 .loading-div {
   display: none;
   justify-content: center;
@@ -1850,7 +1601,6 @@ video {
   width: 36px;
 }
 
-/* Caixa de erro do login. */
 #div_erros_login {
   display: none;
   margin-top: 12px;
@@ -1872,7 +1622,6 @@ video {
   border: 2px solid var(--derrota);
 }
 
-/* mensagem de sucesso: mesmo cartão, em verde */
 .card_erro.sucesso {
   color: #d9ffd6;
   background-color: #14401a;
@@ -1882,9 +1631,6 @@ video {
 .display-none  { display: none; }
 .display-block { display: block; }
 
-/* ---------------------------------------------------------------------
-   14. RESPONSIVO
-   --------------------------------------------------------------------- */
 @media (max-width: 960px) {
   .niveis {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1924,7 +1670,6 @@ video {
   }
 }
 
-/* Ajustes para celulares. */
 @media (max-width: 720px) {
   .container {
     width: calc(100% - 32px);
@@ -1934,7 +1679,6 @@ video {
     padding: var(--e8) 0;
   }
 
-  /* no celular ficam só os dois últimos itens do menu (Entrar e Criar conta) */
   .header .navbar li:not(:nth-last-child(-n+2)):not(.nav-principal) {
     display: none;
   }
@@ -2019,11 +1763,6 @@ video {
   }
 }
 
-/* ---------------------------------------------------------------------
-   16. SITE INSTITUCIONAL (nova página inicial da Zanee)
-   --------------------------------------------------------------------- */
-
-/* menu mobile: mostra "Modos" além de Entrar e Criar conta, em tamanho que cabe na tela */
 @media (max-width: 720px) {
   .header .navbar li:not(:nth-last-child(-n+2)):not(.nav-principal) {
     display: none;
@@ -2053,7 +1792,6 @@ video {
   }
 }
 
-/* cards dos modos */
 .modos-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -2063,7 +1801,6 @@ video {
   padding: 0;
 }
 
-/* Card de um modo. */
 .card-modo {
   display: flex;
   flex-direction: column;
@@ -2076,7 +1813,6 @@ video {
   transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.4s;
 }
 
-/* Card sobe no hover. */
 .card-modo:hover {
   transform: translateY(-6px);
   border-bottom-color: var(--verde-link);
@@ -2087,7 +1823,6 @@ video {
   margin-bottom: var(--e1);
 }
 
-/* ícones dos modos (imagens em public/assets/modos) */
 .modo-icone {
   width: 56px;
   height: 56px;
@@ -2103,7 +1838,6 @@ video {
   flex-shrink: 0;
 }
 
-/* Título do card de modo. */
 .card-modo h3 {
   font-family: var(--fonte-bloco);
   font-weight: 400;
@@ -2113,7 +1847,6 @@ video {
   margin: 0;
 }
 
-/* Texto do card de modo. */
 .card-modo p {
   color: var(--tinta-suave);
   font-size: 15px;
@@ -2130,7 +1863,6 @@ video {
   color: var(--verde-link);
 }
 
-/* passos de "como funciona" */
 .passos {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -2141,7 +1873,6 @@ video {
   counter-reset: passo;
 }
 
-/* Um passo. */
 .passos li {
   position: relative;
   padding: var(--e4) var(--e3) var(--e3);
@@ -2149,7 +1880,6 @@ video {
   border: 2px solid #000;
 }
 
-/* Número do passo. */
 .passo-num {
   display: inline-grid;
   place-items: center;
@@ -2163,7 +1893,6 @@ video {
   box-shadow: inset 0 3px 0 #ffe08a, inset 0 -4px 0 var(--amarelo-escuro);
 }
 
-/* Título do passo. */
 .passos h3 {
   font-size: 22px;
   margin-bottom: var(--e1);
@@ -2188,14 +1917,6 @@ video {
   }
 }
 
-/* ---------------------------------------------------------------------
-   15. REFINAMENTOS DE MOVIMENTO E ACABAMENTO
-   Inspirado em sites premiados no Awwwards: entrada escalonada, revelação
-   ao rolar, transição suave entre páginas e cards com sombra de bloco.
-   Tudo em CSS. Sem brilho colorido: sombras são sólidas, como o bloco.
-   --------------------------------------------------------------------- */
-
-/* transição suave ao trocar de página (navegadores que suportam; os outros trocam de forma normal) */
 @view-transition {
   navigation: auto;
 }
@@ -2206,7 +1927,6 @@ video {
   animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-/* header fixo no topo, com fundo levemente translúcido */
 .header {
   position: sticky;
   top: 0;
@@ -2214,7 +1934,6 @@ video {
   backdrop-filter: blur(8px);
 }
 
-/* HERO: texto sobe em sequência ao carregar */
 @keyframes subir-texto {
   from { opacity: 0; transform: translateY(28px); }
 }
@@ -2228,7 +1947,6 @@ video {
 .hero-texto { animation-delay: 0.15s; }
 .hero-acoes { animation-delay: 0.3s; }
 
-/* botões: pequena elevação no hover, bloco que "afunda" no clique */
 .btn {
   transition: filter 0.15s ease-out, transform 0.15s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
@@ -2241,12 +1959,10 @@ video {
   transform: translateY(2px);
 }
 
-/* REVELAÇÃO AO ROLAR: cada bloco entra quando aparece na tela (só navegadores com view timeline) */
 @keyframes revelar {
   from { opacity: 0; transform: translateY(40px); }
 }
 
-/* Animação ligada à rolagem (só em navegadores que suportam). */
 @supports (animation-timeline: view()) {
   .secao-titulo,
   .secao-sub,
@@ -2261,13 +1977,11 @@ video {
   }
 }
 
-/* SOMBRA DE BLOCO: cards e formulários ganham uma sombra sólida, sem desfoque */
 .card {
   position: relative;
   box-shadow: 10px 10px 0 #000;
 }
 
-/* faixa de grama no topo do card de login e cadastro */
 .card-form::before {
   content: "";
   position: absolute;
@@ -2281,7 +1995,6 @@ video {
   border-bottom: 2px solid #000;
 }
 
-/* o card entra com um leve deslize ao abrir a página */
 @keyframes entrar-card {
   from { opacity: 0; transform: translateY(24px); }
 }
@@ -2291,7 +2004,6 @@ video {
   padding-top: calc(var(--e6) + 8px);
 }
 
-/* campos: etiqueta em letra de bloco pequena e anel sólido no foco */
 .campo label,
 .campo span {
   font-family: var(--fonte-mini);
@@ -2308,7 +2020,6 @@ video {
   box-shadow: inset 0 0 0 2px var(--verde-link);
 }
 
-/* Campo de texto (entrada). */
 .campo input {
   transition: border-color 0.15s ease-out, box-shadow 0.15s ease-out, background-color 0.15s ease-out;
 }
@@ -2317,7 +2028,6 @@ video {
   background-color: #222;
 }
 
-/* fundo do login e cadastro: a noite desliza bem devagar */
 @keyframes deriva-noite {
   from { background-position: 50% 100%; }
   to   { background-position: 46% 100%; }
@@ -2327,7 +2037,6 @@ video {
   animation: deriva-noite 40s ease-in-out infinite alternate;
 }
 
-/* links de rodapé do card: sublinhado que cresce no hover */
 .form-rodape a {
   background-image: linear-gradient(var(--verde-link), var(--verde-link));
   background-repeat: no-repeat;
@@ -2341,7 +2050,6 @@ video {
   background-size: 100% 2px;
 }
 
-/* Sem animações para quem prefere menos movimento. */
 @media (prefers-reduced-motion: reduce) {
   .hero h1,
   .hero-texto,
@@ -2371,14 +2079,10 @@ video {
   }
 }
 
-/* ---------------------------------------------------------------------
-   17. TREINO DE W-TAP (public/treino-wtap.html)
-   --------------------------------------------------------------------- */
 .nav-principal .ativo {
   border-bottom-color: var(--verde-link);
 }
 
-/* Página do treino de W-tap. */
 .treino {
   max-width: 920px;
   margin: 0 auto;
@@ -2386,7 +2090,6 @@ video {
   gap: var(--e4);
 }
 
-/* Lista de passos do treino. */
 .treino-passos {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -2411,7 +2114,6 @@ video {
   margin-bottom: 4px;
 }
 
-/* placar */
 .placar {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -2442,7 +2144,6 @@ video {
   font-variant-numeric: tabular-nums;
 }
 
-/* pista: linhas com marcas que vêm da direita até a linha de julgamento */
 .pista {
   position: relative;
   padding: var(--e2) var(--e3);
@@ -2451,7 +2152,6 @@ video {
   overflow: hidden;
 }
 
-/* Linha da pista. */
 .pista-linha {
   display: grid;
   grid-template-columns: 150px minmax(0, 1fr);
@@ -2459,7 +2159,6 @@ video {
   height: 64px;
 }
 
-/* Nome de cada linha da pista. */
 .pista-rotulo {
   padding-left: var(--e2);
   font-family: var(--fonte-mini);
@@ -2468,7 +2167,6 @@ video {
   color: var(--tinta-suave);
 }
 
-/* Área onde as batidas aparecem. */
 .pista-trilha {
   position: relative;
   height: 100%;
@@ -2477,7 +2175,6 @@ video {
   border-bottom: 1px solid #222;
 }
 
-/* Marca de batida. */
 .marca {
   position: absolute;
   top: 50%;
@@ -2498,17 +2195,15 @@ video {
   margin-top: -8px;
 }
 
-/* linha onde o ritmo deve ser executado */
 .pista-juiz {
   position: absolute;
   top: 0;
   bottom: 0;
-  left: 294px; /* 24px de respiro + 150px da coluna do rótulo + 120px da posição de julgamento no JS */
+  left: 294px; 
   width: 3px;
   background-color: var(--verde-link);
 }
 
-/* teclas: acendem enquanto a tecla está pressionada */
 .teclas {
   display: flex;
   flex-wrap: wrap;
@@ -2516,7 +2211,6 @@ video {
   justify-content: center;
 }
 
-/* Uma tecla. */
 .tecla {
   min-width: 96px;
   padding: 12px 16px;
@@ -2531,7 +2225,6 @@ video {
   transition: transform 0.05s, background-color 0.05s;
 }
 
-/* Tecla apertada no momento. */
 .tecla.ativa {
   background-color: var(--verde);
   transform: translateY(3px);
@@ -2543,7 +2236,6 @@ video {
   background-color: var(--verde-link);
 }
 
-/* Texto de feedback do treino. */
 .treino-feedback {
   min-height: 1.6em;
   margin: 0;
@@ -2561,7 +2253,6 @@ video {
   color: var(--derrota);
 }
 
-/* Controles do treino. */
 .treino-controles {
   display: flex;
   flex-wrap: wrap;
@@ -2570,7 +2261,6 @@ video {
   gap: var(--e3);
 }
 
-/* Controle de intervalo entre batidas. */
 .treino-intervalo {
   display: grid;
   gap: var(--e1);
@@ -2589,7 +2279,6 @@ video {
   opacity: 0.5;
 }
 
-/* Ajustes de celular do treino. */
 @media (max-width: 720px) {
   .treino-passos,
   .placar {
@@ -2606,6 +2295,6 @@ video {
   }
 
   .pista-juiz {
-    left: 234px; /* 24px de respiro + 90px do rótulo + 120px do juiz */
+    left: 234px; 
   }
 }
