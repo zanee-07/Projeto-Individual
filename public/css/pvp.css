@@ -2298,3 +2298,17 @@ video {
     left: 234px; 
   }
 }
+
+/* Lista de regras da senha no cadastro (fica verde quando a regra é cumprida). */
+.regras-senha {
+  list-style: none;
+  margin: var(--e1) 0 0;
+  padding: 0;
+  font-size: 14px;
+  color: var(--tinta-suave);
+}
+
+.regras-senha li.ok {
+  color: var(--vitoria);
+  font-weight: 700;
+}

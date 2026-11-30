@@ -62,11 +62,12 @@
         </div>
         <div class="campo">
           <label for="senha_input">Senha:</label>
-          <input id="senha_input" type="password" placeholder="******" />
+          <input id="senha_input" type="password" placeholder="******" oninput="mostrarRegrasSenha()" />
+          <ul class="regras-senha" id="regras_senha"></ul>
         </div>
         <div class="campo">
           <label for="confirmacao_senha_input">Confirmação da senha:</label>
-          <input id="confirmacao_senha_input" type="password" placeholder="******" />
+          <input id="confirmacao_senha_input" type="password" placeholder="******" oninput="mostrarRegrasSenha()" />
         </div>
         <button class="btn btn-primary btn-block" onclick="cadastrar()">Cadastrar</button>
       </div>
@@ -287,7 +288,57 @@
     return false;
   }
 
+  // Regras que a senha precisa cumprir (as mesmas da validação do servidor)
+  let regrasSenha = [
+    { texto: "Pelo menos 8 caracteres", passa: function (senha, confirmacao) { return senha.length >= 8; } },
+    { texto: "Sem espaços", passa: function (senha, confirmacao) { return !senha.includes(" "); } },
+    { texto: "Pelo menos uma letra maiúscula", passa: function (senha, confirmacao) { return senha != senha.toLowerCase(); } },
+    { texto: "Pelo menos uma letra minúscula", passa: function (senha, confirmacao) { return senha != senha.toUpperCase(); } },
+    {
+      texto: "Pelo menos um número",
+      passa: function (senha, confirmacao) {
+        let numeros = "0123456789";
+        for (let i = 0; i < senha.length; i++) {
+          if (numeros.includes(senha[i])) {
+            return true;
+          }
+        }
+        return false;
+      }
+    },
+    {
+      texto: "Pelo menos um símbolo (! @ # $ % & * ? - _ .)",
+      passa: function (senha, confirmacao) {
+        let simbolos = "!@#$%&*?-_.";
+        for (let i = 0; i < senha.length; i++) {
+          if (simbolos.includes(senha[i])) {
+            return true;
+          }
+        }
+        return false;
+      }
+    },
+  ];
+
+  // Mostra cada regra e marca em verde as que a senha já cumpre
+  function mostrarRegrasSenha() {
+    let senha = senha_input.value;
+    let confirmacao = confirmacao_senha_input.value;
+    let html = "";
+
+    for (let i = 0; i < regrasSenha.length; i++) {
+      let ok = regrasSenha[i].passa(senha, confirmacao);
+      let marca = ok ? "✔ " : "• ";
+      let classe = ok ? "ok" : "";
+      html = html + '<li class="' + classe + '">' + marca + regrasSenha[i].texto + "</li>";
+    }
+
+    regras_senha.innerHTML = html;
+  }
+
   function sumirMensagem() {
     cardErro.style.display = "none";
   }
+
+  mostrarRegrasSenha();
 </script>
