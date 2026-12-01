@@ -1,5 +1,3 @@
-
-
 CREATE DATABASE pvptracker;
 USE pvptracker;
 
@@ -75,4 +73,3 @@ INSERT INTO nivel (nome, ordem, vitorias_minimas) VALUES
     ('Ouro', 3, 25),
     ('Diamante', 4, 50),
     ('Netherite', 5, 100);
-
